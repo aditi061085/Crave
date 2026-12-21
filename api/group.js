@@ -1,21 +1,12 @@
+const { requireUser } = require("../lib/firebase-auth");
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
 
-  var authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res.status(401).json({ error: "Not authorized." });
-  }
-
-  var token = authHeader.split("Bearer ")[1];
-  try {
-    var parts = token.split(".");
-    if (parts.length !== 3) return res.status(401).json({ error: "Invalid session." });
-    var payload = JSON.parse(Buffer.from(parts[1], "base64").toString("utf8"));
-    var now = Math.floor(Date.now() / 1000);
-    if (payload.exp && payload.exp < now) return res.status(401).json({ error: "Session expired. Please sign in again." });
-    if (!payload.sub && !payload.user_id) return res.status(401).json({ error: "Invalid session." });
-  } catch(e) {
-    return res.status(401).json({ error: "Could not verify session." });
+  const user = await requireUser(req, res);
+  if (!user) return;
+  if (user.firebase?.sign_in_provider === "anonymous") {
+    return res.status(403).json({ error: "Sign up to use group orders." });
   }
 
   var members = req.body.members;
@@ -30,7 +21,7 @@ module.exports = async function handler(req, res) {
     "You MUST respond with ONLY valid JSON, no markdown, no code blocks. Just raw JSON.\n\n" +
     "Required format:\n" +
     "{\"top\":{\"name\":\"Dish name\",\"reason\":\"2-3 sentences why this works for the whole group\",\"tags\":[\"Tag1\",\"Tag2\",\"Tag3\"]}," +
-    "\"restaurant\":{\"name\":\"Type of restaurant\",\"reason\":\"Why this works for the group\",\"mapsUrl\":\"https://maps.google.com/?q=restaurant+near+me\"}}";
+    "\"restaurant\":{\"name\":\"Type of restaurant\",\"reason\":\"Why this works for the group\"}}";
 
   try {
     var response = await fetch("https://api.openai.com/v1/chat/completions", {

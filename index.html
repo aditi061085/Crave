@@ -157,16 +157,6 @@
     .custom-budget:focus-within { border-color: #444; }
     .dollar { font-size: 18px; font-weight: 700; color: var(--muted); }
     .custom-budget input { background: transparent; border: none; outline: none; font-size: 18px; font-weight: 700; color: #fff; width: 100%; font-family: inherit; }
-    .loc-card { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.2s; }
-    .loc-card:hover { border-color: #333; }
-    .loc-card.selected { border-color: #fff; }
-    .loc-icon { width: 40px; height: 40px; background: #111; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-    .loc-info { flex: 1; }
-    .loc-name { font-size: 14px; font-weight: 700; }
-    .loc-addr { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .loc-dist { font-size: 12px; color: var(--muted2); margin-top: 1px; }
-    .loc-check { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #333; display: flex; align-items: center; justify-content: center; font-size: 11px; color: transparent; transition: all 0.2s; flex-shrink: 0; }
-    .loc-card.selected .loc-check { background: #fff; border-color: #fff; color: #000; }
     .group-status { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
     .group-status-title { font-size: 13px; font-weight: 700; color: var(--muted2); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
     .group-person { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #111; }
@@ -212,14 +202,6 @@
     .dish-pills { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
     .dpill { padding: 4px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; background: #141414; border: 1px solid #222; color: var(--muted2); }
     .recipe-pill { background: #0a1a0a; border-color: #1a3a1a; color: #22c55e; }
-    .place-card { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 14px; padding: 14px 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; transition: border-color 0.2s; text-decoration: none; position: relative; }
-    .place-card:hover { border-color: #333; }
-    .place-icon { width: 38px; height: 38px; background: #111; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-    .place-name { font-size: 14px; font-weight: 700; color: #fff; }
-    .place-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .place-arrow { color: #333; font-size: 20px; margin-left: auto; text-decoration: none; }
-    .place-dots { background: none; border: none; color: var(--muted2); font-size: 20px; cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: background 0.15s; flex-shrink: 0; }
-    .place-dots:hover { background: #1a1a1a; color: #fff; }
     .error-box { background: #0f0a0a; border: 1px solid #2a1a1a; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #cc4444; line-height: 1.6; margin-bottom: 16px; }
     .legal-screen { min-height: 100vh; background: #000; padding: 60px 24px 80px; max-width: 430px; margin: 0 auto; }
     .legal-back { display: flex; align-items: center; gap: 8px; color: var(--muted2); font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 32px; background: none; border: none; font-family: inherit; }
@@ -249,24 +231,7 @@
     .paywall-feature-sub { font-size: 12px; color: var(--muted2); margin-top: 2px; }
     .btn-pro { width: 100%; max-width: 340px; background: #fff; color: #000; border: none; border-radius: 14px; padding: 17px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; margin-bottom: 12px; }
     .btn-pro-skip { background: none; border: none; color: var(--muted2); font-size: 14px; cursor: pointer; font-family: inherit; }
-    .restaurant-screen { position: fixed; inset: 0; background: #000; z-index: 400; overflow-y: auto; }
-    .restaurant-header { padding: 60px 24px 16px; display: flex; align-items: center; gap: 12px; }
-    .restaurant-back { background: none; border: none; color: var(--muted2); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 6px; }
-    .restaurant-photos { display: flex; gap: 8px; padding: 0 24px; overflow-x: auto; margin-bottom: 24px; scrollbar-width: none; }
-    .restaurant-photos::-webkit-scrollbar { display: none; }
-    .restaurant-photos img { width: 200px; height: 140px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
-    .restaurant-body { padding: 0 24px 100px; }
-    .restaurant-name { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
-    .restaurant-meta { font-size: 13px; color: var(--muted2); margin-bottom: 20px; }
-    .restaurant-section { margin-bottom: 24px; }
-    .restaurant-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 10px; }
-    .restaurant-summary { font-size: 14px; color: var(--muted2); line-height: 1.7; background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 12px; padding: 14px 16px; }
-    .restaurant-dish-pill { display: inline-block; padding: 8px 14px; background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 100px; font-size: 13px; font-weight: 600; color: #fff; margin: 4px 4px 4px 0; }
-    .restaurant-tip { background: #0f1a0f; border: 1px solid #1a3a1a; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: var(--muted2); line-height: 1.6; }
-    .restaurant-tip strong { color: #22c55e; }
-    .restaurant-hours { font-size: 13px; color: var(--muted2); line-height: 1.8; }
-    .btn-maps { width: 100%; background: #fff; color: #000; border: none; border-radius: 14px; padding: 16px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 16px; }
-    .restaurant-loading { text-align: center; padding: 60px 24px; color: var(--muted2); font-size: 14px; }
+    .btn-maps { display: block; text-align: center; text-decoration: none; overflow-wrap: anywhere; background: #fff; color: #000; border-radius: 14px; padding: 16px; font-size: 16px; font-weight: 700; margin: 16px 0; }
     .guest-banner { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 16px; padding: 20px; margin-top: 16px; text-align: center; }
     .guest-banner-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
     .guest-banner-sub { font-size: 13px; color: var(--muted2); margin-bottom: 16px; }
@@ -304,7 +269,7 @@
       </div>
     </div>
     <div class="auth-error" id="authError"></div>
-    <button class="btn-guest" onclick="continueAsGuest()">Continue as Guest — 1 free scan</button>
+    <button id="guestBtn" disabled class="btn-guest" onclick="continueAsGuest()">Continue as Guest — 1 free scan</button>
     <div class="auth-terms">
       By continuing you agree to our
       <a onclick="showLegal('tos')">Terms of Service</a> and
@@ -431,23 +396,8 @@
     <div id="step3" class="fade-in hidden">
       <button class="back-btn" onclick="goBack()">← Back</button>
       <div class="step-label">Step 3 of 4</div>
-      <div class="step-title">Location and budget</div>
-      <div class="step-sub">We will find real places near you</div>
-      <div class="field-group">
-        <label class="field-label">Nearby restaurants</label>
-        <div id="nearbyList">
-          <div class="loc-card selected" onclick="toggleLoc(this)">
-            <div class="loc-icon">📋</div>
-            <div class="loc-info">
-              <div class="loc-name">This menu</div>
-              <div class="loc-addr">The restaurant you are in now</div>
-              <div class="loc-dist">Here now</div>
-            </div>
-            <div class="loc-check">✓</div>
-          </div>
-          <div id="nearbyLoading" style="color:#555;font-size:13px;padding:12px 0;">Finding places near you...</div>
-        </div>
-      </div>
+      <div class="step-title">What’s your budget?</div>
+      <div class="step-sub">Choose a limit or enter your own amount.</div>
       <div class="field-group">
         <label class="field-label">Budget</label>
         <div class="chip-row">
@@ -609,19 +559,6 @@
   <button class="btn-pro-skip" onclick="closePaywall()">Maybe later</button>
 </div>
 
-<!-- RESTAURANT INFO PAGE -->
-<div id="restaurantScreen" class="restaurant-screen hidden">
-  <div class="restaurant-header">
-    <button class="restaurant-back" onclick="closeRestaurant()">← Back</button>
-  </div>
-  <div id="restaurantContent">
-    <div class="restaurant-loading">
-      <div class="loading-ring" style="margin: 0 auto 16px;"></div>
-      Loading restaurant info...
-    </div>
-  </div>
-</div>
-
 <!-- TERMS -->
 <div id="tosScreen" class="legal-screen hidden">
   <button class="legal-back" onclick="hideLegal()">← Back</button>
@@ -642,9 +579,9 @@
   <div class="legal-date">Last updated March 2026</div>
   <div class="legal-section"><h3>1. What We Collect</h3><p>We collect your email address or Google account info when you sign in. We temporarily process menu photos to generate recommendations.</p></div>
   <div class="legal-section"><h3>2. How We Use It</h3><p>Your information is used only to provide the Crave service. We do not sell your data or share it with advertisers.</p></div>
-  <div class="legal-section"><h3>3. Location</h3><p>We request your location only to find nearby restaurants. Location data is not stored after your session ends.</p></div>
+  <div class="legal-section"><h3>3. Location</h3><p>Crave does not request your device location. Opening a dish search sends the dish name to Google Maps, which may use your location settings.</p></div>
   <div class="legal-section"><h3>4. Photos</h3><p>Menu photos are sent to OpenAI for analysis and are not stored by Crave after your recommendation is generated.</p></div>
-  <div class="legal-section"><h3>5. Third Party Services</h3><p>We use Firebase for authentication, OpenAI for menu analysis, and Google Places for nearby restaurant data.</p></div>
+  <div class="legal-section"><h3>5. Third Party Services</h3><p>We use Firebase for authentication and data storage, OpenAI for recommendations, and optional Google Maps links for restaurant searches.</p></div>
   <div class="legal-section"><h3>6. Contact</h3><p>Questions about privacy? Reach out via the app store listing or your account settings.</p></div>
 </div>
 
@@ -652,7 +589,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+  import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
   import { getFirestore, doc, onSnapshot, collection, addDoc, updateDoc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -670,11 +607,25 @@
   const provider = new GoogleAuthProvider();
 
   onAuthStateChanged(auth, function(user) {
-    if (user) { enterApp(user); }
-    else {
-      if (!window._isGuest) showAuth();
-    }
+    if (user) enterApp(user);
+    else showAuth();
+    document.getElementById("guestBtn").disabled = false;
   });
+
+  window.continueAsGuest = async function() {
+    const button = document.getElementById("guestBtn");
+    button.disabled = true;
+    document.getElementById("authError").textContent = "";
+    try {
+      if (auth.currentUser) enterApp(auth.currentUser);
+      else await signInAnonymously(auth);
+    } catch (error) {
+      document.getElementById("authError").textContent =
+        "Guest sign-in is unavailable. Try again or sign in with an account.";
+    } finally {
+      button.disabled = false;
+    }
+  };
 
   window.signInGoogle = async function() {
   try {
@@ -717,7 +668,7 @@
   };
 
   window.signOutUser = async function() {
-    window._isGuest = false;
+    document.getElementById("avatarDropdown").classList.add("hidden");
     await signOut(auth);
   };
 
@@ -774,7 +725,7 @@
     if (window._isGuest) {
       if (window._guestUsed) {
         showToast("Sign up for more scans!");
-        showAuth();
+        await window.signOutUser();
         return;
       }
       window._guestUsed = true;
@@ -787,7 +738,6 @@
     }
 
     var craving = document.getElementById("cravingInput").value.trim();
-    var places = getSelectedPlaces();
     var budgetVal = parseInt(document.getElementById("budgetInput").value) || window._budget || 20;
     var customAllergy = document.getElementById("customAllergy").value.trim();
     var allAllergies = (window._allergies || []).slice();
@@ -799,33 +749,10 @@
       craving: craving,
       hunger: window._hunger || 5,
       budget: budgetVal,
-      places: places,
-      lat: window._userLat,
-      lng: window._userLng,
       allergies: allAllergies,
       hasImage: window._hasImage || false
     };
     if (window._imageBase64) body.image = window._imageBase64.split(",")[1];
-
-    if (window._isGuest) {
-      try {
-        var r = await fetch("/api/recommend", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": "Bearer guest" },
-          body: JSON.stringify(body)
-        });
-        var data = await r.json();
-        hideLoading();
-        goTo(4);
-        renderResults(data);
-      } catch(e) {
-        hideLoading();
-        goTo(4);
-        document.getElementById("errorBox").classList.remove("hidden");
-        document.getElementById("errorBox").textContent = "Something went wrong. Try again.";
-      }
-      return;
-    }
 
     var user = window._firebaseUser;
     if (!user) { hideLoading(); showToast("Please sign in first"); return; }
@@ -838,14 +765,16 @@
         body: JSON.stringify(body)
       });
       var data = await r.json();
+      if (!r.ok && user.isAnonymous) window._guestUsed = false;
       hideLoading();
       goTo(4);
       renderResults(data);
     } catch(e) {
+      if (user.isAnonymous) window._guestUsed = false;
       hideLoading();
       goTo(4);
       document.getElementById("errorBox").classList.remove("hidden");
-      document.getElementById("errorBox").textContent = "Something went wrong. Check your API keys in Vercel.";
+      document.getElementById("errorBox").textContent = "Could not get a recommendation. Please try again."; 
     }
   };
 
@@ -939,6 +868,7 @@
         headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
         body: JSON.stringify({ members: cravings })
       });
+      if (!res.ok) throw new Error("Group recommendation failed");
       var result = await res.json();
       var sessionRef = doc(db, "sessions", window._groupSessionId);
       await updateDoc(sessionRef, { result: result });
@@ -1048,17 +978,15 @@
       var tagsHtml = (data.top.tags || []).map(function(t) { return "<span class=\"pick-tag\">" + t + "</span>"; }).join("");
       div.innerHTML = "<div class=\"pick-eyebrow\">Group Top Pick</div><div class=\"pick-title\">" + data.top.name + "</div><div class=\"pick-desc\">" + data.top.reason + "</div><div class=\"pick-tags\">" + tagsHtml + "</div>";
       el.appendChild(div);
+      appendDishSearch(el, data.top.name);
     }
     if (data.restaurant) {
       var sh = document.createElement("div");
       sh.className = "section-head";
-      sh.textContent = "Best restaurant for the group";
+      sh.textContent = "Restaurant type for the group";
       el.appendChild(sh);
-      var a = document.createElement("a");
-      a.className = "place-card fade-in";
-      a.href = data.restaurant.mapsUrl || "#";
-      a.target = "_blank";
-      a.innerHTML = "<div class=\"place-icon\">📍</div><div><div class=\"place-name\">" + data.restaurant.name + "</div><div class=\"place-meta\">" + data.restaurant.reason + "</div></div><div class=\"place-arrow\">›</div>";
+      var a = document.createElement("p");
+      a.textContent = [data.restaurant.name, data.restaurant.reason].filter(Boolean).join(" — ");
       el.appendChild(a);
     }
   }
@@ -1069,12 +997,24 @@
   };
 
   function enterApp(user) {
-    window._isGuest = false;
+    window._isGuest = user.isAnonymous;
+    window._guestUsed = false;
     window._firebaseUser = user;
     window._isPro = false;
     document.getElementById("authScreen").classList.add("hidden");
     document.getElementById("appScreen").classList.remove("hidden");
     var avatar = document.getElementById("avatarEl");
+    if (user.isAnonymous) {
+      document.getElementById("avatarEl").textContent = "👤";
+      document.getElementById("avatarDropdownName").textContent = "Guest";
+      document.getElementById("signOutBtn").textContent = "Sign in / Sign up";
+      document.getElementById("groupCard").style.display = "none";
+      document.getElementById("scanCounterWrap").style.display = "none";
+      document.getElementById("homeGreeting").textContent = "Try Crave free";
+      document.getElementById("homeSub").textContent = "1 free scan — no account needed";
+      goHome();
+      return;
+    }
     if (user.photoURL) {
       avatar.innerHTML = "<img src=\"" + user.photoURL + "\" />";
     } else {
@@ -1094,11 +1034,11 @@
       window.joinSession(sessionId);
     } else {
       goHome();
-      getLocation();
     }
   }
 
   function showAuth() {
+    window._firebaseUser = null;
     window._isGuest = false;
     document.getElementById("authScreen").classList.remove("hidden");
     document.getElementById("appScreen").classList.add("hidden");
@@ -1124,8 +1064,6 @@
   window._imageBase64 = "";
   window._hunger = 5;
   window._budget = 20;
-  window._userLat = null;
-  window._userLng = null;
   window._allergies = [];
   window._isGuest = false;
   window._guestUsed = false;
@@ -1137,24 +1075,6 @@
     4:"Getting hungry", 5:"Moderately hungry", 6:"Pretty hungry",
     7:"Very hungry", 8:"Starving", 9:"Absolutely starving", 10:"FAMISHED"
   };
-
-  function continueAsGuest() {
-    window._isGuest = true;
-    window._guestUsed = false;
-    window._firebaseUser = null;
-    window._isPro = false;
-    document.getElementById("authScreen").classList.add("hidden");
-    document.getElementById("appScreen").classList.remove("hidden");
-    document.getElementById("avatarEl").textContent = "👤";
-    document.getElementById("avatarDropdownName").textContent = "Guest";
-    document.getElementById("signOutBtn").textContent = "Sign in / Sign up";
-    document.getElementById("groupCard").style.display = "none";
-    document.getElementById("scanCounterWrap").style.display = "none";
-    document.getElementById("homeGreeting").textContent = "Try Crave free";
-    document.getElementById("homeSub").textContent = "1 free scan — no account needed";
-    goHome();
-    getLocation();
-  }
 
   function toggleAllergy(el, name) {
     if (el.classList.contains("allergy-active")) {
@@ -1208,10 +1128,6 @@
     allergyBtns.forEach(function(b) { b.classList.remove("allergy-active"); });
     var customAllergy = document.getElementById("customAllergy");
     if (customAllergy) customAllergy.value = "";
-    var nearbyList = document.getElementById("nearbyList");
-    if (nearbyList) {
-      nearbyList.innerHTML = '<div class="loc-card selected" onclick="toggleLoc(this)"><div class="loc-icon">📋</div><div class="loc-info"><div class="loc-name">This menu</div><div class="loc-addr">The restaurant you are in now</div><div class="loc-dist">Here now</div></div><div class="loc-check">✓</div></div><div id="nearbyLoading" style="color:#555;font-size:13px;padding:12px 0;">Finding places near you...</div>';
-    }
   }
 
   function startSolo() {
@@ -1240,15 +1156,6 @@
   function toggleAvatarMenu() {
     var dropdown = document.getElementById("avatarDropdown");
     dropdown.classList.toggle("hidden");
-    if (window._isGuest) {
-      document.getElementById("signOutBtn").onclick = function() {
-        window._isGuest = false;
-        document.getElementById("avatarDropdown").classList.add("hidden");
-        document.getElementById("appScreen").classList.add("hidden");
-        document.getElementById("authScreen").classList.remove("hidden");
-        document.getElementById("ctaWrap").classList.add("hidden");
-      };
-    }
   }
 
   document.addEventListener("click", function(e) {
@@ -1284,59 +1191,6 @@
       document.getElementById("authScreen").classList.remove("hidden");
     }
   }
-
-  function getLocation() {
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(
-      function(pos) {
-        window._userLat = pos.coords.latitude;
-        window._userLng = pos.coords.longitude;
-      },
-      function() {
-        var loader = document.getElementById("nearbyLoading");
-        if (loader) loader.textContent = "Enable location to see nearby places";
-      },
-      { enableHighAccuracy: true, timeout: 10000 }
-    );
-  }
-
-  function loadNearbyPlaces(craving) {
-    if (!window._userLat || !window._userLng) return;
-    var loader = document.getElementById("nearbyLoading");
-    if (loader) loader.textContent = "Loading nearby restaurants...";
-    fetch("/api/places?lat=" + window._userLat + "&lng=" + window._userLng + "&craving=" + encodeURIComponent(craving || ""))
-      .then(function(r) { return r.json(); })
-      .then(function(data) {
-        var list = document.getElementById("nearbyList");
-        var loader = document.getElementById("nearbyLoading");
-        if (loader) loader.remove();
-        if (!data.places || data.places.length === 0) {
-          var msg = document.createElement("div");
-          msg.style.cssText = "color:#555;font-size:13px;padding:12px 0;";
-          msg.textContent = "No nearby restaurants found";
-          list.appendChild(msg);
-          return;
-        }
-        data.places.forEach(function(p) {
-          var card = document.createElement("div");
-          card.className = "loc-card";
-          card.setAttribute("onclick", "toggleLoc(this)");
-          card.innerHTML =
-            "<div class=\"loc-icon\">" + (p.emoji || "🍴") + "</div>" +
-            "<div class=\"loc-info\"><div class=\"loc-name\">" + p.name + "</div>" +
-            "<div class=\"loc-addr\">" + p.address + "</div>" +
-            "<div class=\"loc-dist\">" + p.distance + "</div></div>" +
-            "<div class=\"loc-check\">✓</div>";
-          list.appendChild(card);
-        });
-      })
-      .catch(function() {
-        var loader = document.getElementById("nearbyLoading");
-        if (loader) loader.textContent = "Could not load nearby places";
-      });
-  }
-
-  function toggleLoc(el) { el.classList.toggle("selected"); }
 
   function triggerCamera() {
     var inp = document.getElementById("fileInput");
@@ -1435,10 +1289,6 @@
   function goTo(n) {
     hideAllSteps();
     step = n;
-    if (n === 3) {
-      var craving = document.getElementById("cravingInput").value || "";
-      loadNearbyPlaces(craving);
-    }
     document.getElementById("step" + n).classList.remove("hidden");
     document.getElementById("progressBar").classList.remove("hidden");
     for (var i = 1; i <= 4; i++) {
@@ -1452,14 +1302,19 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function getSelectedPlaces() {
-    var cards = document.querySelectorAll(".loc-card.selected");
-    var names = [];
-    cards.forEach(function(c) {
-      var n = c.querySelector(".loc-name");
-      if (n) names.push(n.textContent);
-    });
-    return names;
+  function appendDishSearch(container, dish) {
+    if (typeof dish !== "string" || !dish.trim()) return;
+    var name = dish.trim();
+    var url = new URL("https://www.google.com/maps/search/");
+    url.searchParams.set("api", "1");
+    url.searchParams.set("query", name + " restaurant");
+    var link = document.createElement("a");
+    link.className = "btn-maps fade-in";
+    link.href = url.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Find " + name + " near you";
+    container.appendChild(link);
   }
 
   function renderResults(data) {
@@ -1484,6 +1339,7 @@
       var tagsHtml = (t.tags || []).map(function(tag) { return "<span class=\"pick-tag\">" + tag + "</span>"; }).join("");
       div.innerHTML = "<div class=\"pick-eyebrow\">Top pick" + (window._hasImage ? "" : " · tap for recipe") + "</div><div class=\"pick-title\">" + t.name + "</div><div class=\"pick-desc\">" + t.reason + "</div><div class=\"pick-tags\">" + tagsHtml + "</div>";
       el.appendChild(div);
+      appendDishSearch(el, t.name);
     }
     if (data.others && data.others.length > 0) {
       var sh = document.createElement("div");
@@ -1502,25 +1358,6 @@
         el.appendChild(dc);
       });
     }
-    if (data.nearbyPlaces && data.nearbyPlaces.length > 0) {
-      var nh = document.createElement("div");
-      nh.className = "section-head";
-      nh.textContent = "Nearby spots";
-      el.appendChild(nh);
-      data.nearbyPlaces.forEach(function(p) {
-        var card = document.createElement("div");
-        card.className = "place-card fade-in";
-        var placeId = p.place_id || "";
-        var encodedName = encodeURIComponent(p.name || "");
-        card.innerHTML =
-          "<div class=\"place-icon\">" + (p.emoji || "📍") + "</div>" +
-          "<div style='flex:1'><div class=\"place-name\">" + p.name + "</div><div class=\"place-meta\">" + p.meta + "</div></div>" +
-          "<button class=\"place-dots\" onclick=\"openRestaurant('" + placeId + "','" + encodedName + "')\" title=\"More info\">⋯</button>" +
-          "<a href=\"" + (p.mapsUrl || "#") + "\" target=\"_blank\" class=\"place-arrow\" style=\"text-decoration:none\" onclick=\"event.stopPropagation()\">›</a>";
-        el.appendChild(card);
-      });
-    }
-
     // Show sign up banner for guests
     if (window._isGuest) {
       var banner = document.createElement("div");
@@ -1528,62 +1365,9 @@
       banner.innerHTML =
         "<div class=\"guest-banner-title\">Want more scans?</div>" +
         "<div class=\"guest-banner-sub\">Sign up free to get 3 scans a day</div>" +
-        "<button class=\"btn-signup-banner\" onclick=\"window._isGuest=false;document.getElementById('appScreen').classList.add('hidden');document.getElementById('authScreen').classList.remove('hidden');document.getElementById('ctaWrap').classList.add('hidden')\">Sign up free →</button>";
+        "<button class=\"btn-signup-banner\" onclick=\"signOutUser()\">Sign up free →</button>";
       el.appendChild(banner);
     }
-  }
-
-  function openRestaurant(placeId, encodedName) {
-    if (!placeId) { showToast("No info available for this place"); return; }
-    document.getElementById("restaurantScreen").classList.remove("hidden");
-    document.getElementById("restaurantContent").innerHTML = '<div class="restaurant-loading"><div class="loading-ring" style="margin: 0 auto 16px;"></div>Loading restaurant info...</div>';
-    fetch("/api/restaurant?place_id=" + placeId + "&name=" + encodedName)
-      .then(function(r) { return r.json(); })
-      .then(function(data) { renderRestaurant(data); })
-      .catch(function() {
-        document.getElementById("restaurantContent").innerHTML = '<div class="restaurant-loading">Could not load restaurant info.</div>';
-      });
-  }
-
-  function renderRestaurant(data) {
-    var photosHtml = data.photos && data.photos.length > 0
-      ? '<div class="restaurant-photos">' + data.photos.map(function(url) {
-          return '<img src="' + url + '" alt="Restaurant photo" onerror="this.style.display=\'none\'" />';
-        }).join("") + '</div>'
-      : "";
-
-    var hoursHtml = data.hours && data.hours.length > 0
-      ? data.hours.join("<br>")
-      : "Hours not available";
-
-    var dishesHtml = (data.popularDishes || []).map(function(d) {
-      return '<span class="restaurant-dish-pill">' + d + '</span>';
-    }).join("");
-
-    var isOpenBadge = data.isOpen === true
-      ? '<span style="color:#22c55e;font-weight:700;">Open now</span> · '
-      : data.isOpen === false
-      ? '<span style="color:#cc4444;font-weight:700;">Closed</span> · '
-      : '';
-
-    var mapsUrl = data.mapsUrl || "#";
-
-    document.getElementById("restaurantContent").innerHTML =
-      photosHtml +
-      '<div class="restaurant-body">' +
-        '<div class="restaurant-name">' + (data.name || "") + '</div>' +
-        '<div class="restaurant-meta">' + isOpenBadge + (data.priceLevel || "") + ' · ' + (data.address || "") + '</div>' +
-        '<div class="restaurant-section"><div class="restaurant-section-title">About</div><div class="restaurant-summary">' + (data.summary || "No summary available") + '</div></div>' +
-        (data.bestFor ? '<div class="restaurant-section"><div class="restaurant-section-title">Best for</div><div class="restaurant-summary">' + data.bestFor + '</div></div>' : '') +
-        (dishesHtml ? '<div class="restaurant-section"><div class="restaurant-section-title">Popular dishes</div>' + dishesHtml + '</div>' : '') +
-        (data.tip ? '<div class="restaurant-section"><div class="restaurant-section-title">Insider tip</div><div class="restaurant-tip"><strong>💡 </strong>' + data.tip + '</div></div>' : '') +
-        '<div class="restaurant-section"><div class="restaurant-section-title">Hours</div><div class="restaurant-hours">' + hoursHtml + '</div></div>' +
-        '<button class="btn-maps" onclick="window.open(\'' + mapsUrl + '\', \'_blank\')">Open in Google Maps →</button>' +
-      '</div>';
-  }
-
-  function closeRestaurant() {
-    document.getElementById("restaurantScreen").classList.add("hidden");
   }
 
   function showLoading(title, sub) {

@@ -1,3 +1,5 @@
+const { requireUser } = require("../lib/firebase-auth");
+
 const rateLimit = new Map();
 
 function checkRateLimit(ip) {
@@ -12,51 +14,6 @@ function checkRateLimit(ip) {
   return true;
 }
 
-function verifyFirebaseToken(token) {
-  if (token === "guest") return true;
-  try {
-    var parts = token.split(".");
-    if (parts.length !== 3) return false;
-    var payload = JSON.parse(Buffer.from(parts[1], "base64").toString("utf8"));
-    var now = Math.floor(Date.now() / 1000);
-    if (payload.exp && payload.exp < now) return false;
-    if (!payload.sub && !payload.user_id) return false;
-    return true;
-  } catch(e) {
-    return false;
-  }
-}
-
-async function getRealNearbyPlaces(lat, lng, craving) {
-  if (!lat || !lng) return [];
-  try {
-    const query = craving ? craving + " restaurant" : "restaurant";
-    const url = "https://maps.googleapis.com/maps/api/place/textsearch/json" +
-      "?query=" + encodeURIComponent(query) +
-      "&location=" + lat + "," + lng +
-      "&radius=48000" +
-      "&type=restaurant" +
-      "&key=" + process.env.GOOGLE_PLACES_API_KEY;
-    const r = await fetch(url);
-    const data = await r.json();
-    const emojis = ["🍜","🍕","🌮","🍔","🍣","🥘","🥗","🍱","🍛","🍝"];
-    return (data.results || []).slice(0, 3).map(function(p, i) {
-      const mapsUrl = "https://www.google.com/maps/place/?q=place_id:" + p.place_id;
-      const priceLevel = p.price_level ? "$".repeat(p.price_level) : "$$";
-      const isOpen = p.opening_hours && p.opening_hours.open_now ? "Open" : "Check hours";
-      return {
-        emoji: emojis[i % emojis.length],
-        name: p.name,
-        place_id: p.place_id,
-        meta: (p.formatted_address || p.vicinity || "") + " · " + isOpen + " · " + priceLevel,
-        mapsUrl: mapsUrl
-      };
-    });
-  } catch(e) {
-    return [];
-  }
-}
-
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
 
@@ -65,17 +22,10 @@ module.exports = async function handler(req, res) {
     return res.status(429).json({ error: "Too many requests. Please wait a minute and try again." });
   }
 
-  var authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res.status(401).json({ error: "Not authorized. Please sign in to use Crave." });
-  }
+  const user = await requireUser(req, res);
+  if (!user) return;
 
-  var token = authHeader.split("Bearer ")[1];
-  if (!verifyFirebaseToken(token)) {
-    return res.status(401).json({ error: "Invalid session. Please sign out and sign back in." });
-  }
-
-  const { craving, hunger, budget, places, image, lat, lng, allergies, hasImage } = req.body;
+  const { craving, hunger, budget, image, allergies, hasImage } = req.body;
 
   var allergyText = allergies && allergies.length > 0
     ? "The user is allergic to or cannot eat: " + allergies.join(", ") + ". Do NOT recommend any dishes containing these ingredients."
@@ -91,7 +41,6 @@ module.exports = async function handler(req, res) {
     "- Craving: " + craving + "\n" +
     "- Hunger level: " + hunger + " out of 10\n" +
     "- Budget: under $" + budget + "\n" +
-    "- Location context: " + (places && places.length > 0 ? places.join(", ") : "not specified") + "\n" +
     "- Allergies: " + allergyText + "\n\n" +
     "Instructions:\n" +
     "1. If a menu photo is provided, ONLY recommend dishes that appear on it\n" +
@@ -116,22 +65,19 @@ module.exports = async function handler(req, res) {
   ];
 
   try {
-    var [response, nearbyPlaces] = await Promise.all([
-      fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Authorization": "Bearer " + process.env.OPENAI_API_KEY,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          model: "gpt-4o",
-          messages: messages,
-          max_tokens: 1000,
-          temperature: 0.3
-        })
-      }),
-      getRealNearbyPlaces(lat, lng, craving)
-    ]);
+    var response = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + process.env.OPENAI_API_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model: "gpt-4o",
+        messages: messages,
+        max_tokens: 1000,
+        temperature: 0.3
+      })
+    });
 
     var data = await response.json();
 
@@ -153,8 +99,6 @@ module.exports = async function handler(req, res) {
     } catch(parseErr) {
       return res.status(500).json({ error: "Could not read the menu clearly. Try a clearer photo with better lighting." });
     }
-
-    parsed.nearbyPlaces = nearbyPlaces;
 
     res.status(200).json(parsed);
   } catch(e) {
