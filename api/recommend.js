@@ -1,31 +1,27 @@
 const { requireUser } = require("../lib/firebase-auth");
 
-const rateLimit = new Map();
-
-function checkRateLimit(ip) {
-  var now = Date.now();
-  var windowMs = 60 * 1000;
-  var maxRequests = 10;
-  if (!rateLimit.has(ip)) { rateLimit.set(ip, { count: 1, start: now }); return true; }
-  var data = rateLimit.get(ip);
-  if (now - data.start > windowMs) { rateLimit.set(ip, { count: 1, start: now }); return true; }
-  if (data.count >= maxRequests) return false;
-  data.count++;
-  return true;
-}
+const { store, reserve, respondError } = require("../lib/store");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
 
-  var ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown";
-  if (!checkRateLimit(ip)) {
-    return res.status(429).json({ error: "Too many requests. Please wait a minute and try again." });
-  }
-
   const user = await requireUser(req, res);
   if (!user) return;
 
-  const { craving, hunger, budget, image, allergies, hasImage } = req.body;
+  const { craving, hunger, budget, image, allergies, imageType = "image/jpeg" } = req.body || {};
+  if (typeof craving !== "string" || !craving.trim() || craving.length > 500 ||
+      !Number.isFinite(budget) || !Number.isInteger(hunger) || hunger < 1 || hunger > 10 ||
+      (image != null && (typeof image !== "string" || image.length > 4200000 ||
+        !["image/jpeg", "image/png", "image/webp", "image/gif"].includes(imageType))) ||
+      (allergies != null && (!Array.isArray(allergies) || allergies.length > 40 ||
+        allergies.some(item => typeof item !== "string" || item.length > 300)))) {
+    return res.status(400).json({ error: "Check your craving, budget, allergies and photo size." });
+  }
+  try {
+    await store().runTransaction(tx => reserve(tx, user.uid));
+  } catch (error) {
+    return respondError(res, error);
+  }
 
   var allergyText = allergies && allergies.length > 0
     ? "The user is allergic to or cannot eat: " + allergies.join(", ") + ". Do NOT recommend any dishes containing these ingredients."
@@ -58,7 +54,7 @@ module.exports = async function handler(req, res) {
       content: image
         ? [
             { type: "text", text: prompt },
-            { type: "image_url", image_url: { url: "data:image/jpeg;base64," + image, detail: "high" } }
+            { type: "image_url", image_url: { url: "data:" + imageType + ";base64," + image, detail: "high" } }
           ]
         : prompt
     }
@@ -67,6 +63,7 @@ module.exports = async function handler(req, res) {
   try {
     var response = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
+      signal: AbortSignal.timeout(45000),
       headers: {
         "Authorization": "Bearer " + process.env.OPENAI_API_KEY,
         "Content-Type": "application/json"
@@ -82,7 +79,7 @@ module.exports = async function handler(req, res) {
     var data = await response.json();
 
     if (!response.ok) {
-      return res.status(500).json({ error: "OpenAI error: " + (data.error && data.error.message ? data.error.message : "Unknown error") });
+      return res.status(502).json({ error: "Recommendation unavailable. Please try again." });
     }
 
     var text = data.choices[0].message.content.trim();
@@ -100,8 +97,9 @@ module.exports = async function handler(req, res) {
       return res.status(500).json({ error: "Could not read the menu clearly. Try a clearer photo with better lighting." });
     }
 
+    if (typeof parsed?.top?.name !== "string") throw new Error();
     res.status(200).json(parsed);
   } catch(e) {
-    res.status(500).json({ error: "Server error: " + e.message });
+      return res.status(502).json({ error: "Recommendation unavailable. Please try again." });
   }
 }

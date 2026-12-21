@@ -1,0 +1,4 @@
+{
+  "buildCommand": "mkdir -p dist && cp -R index.html icons manifest.json offline.html sw.js dist/",
+  "outputDirectory": "dist"
+}
