@@ -6,5 +6,8 @@
     },
     "dependencies": {
         "firebase-admin": "^14.7.0"
+    },
+    "scripts": {
+        "postinstall": "node fix-jwks.cjs"
     }
 }
