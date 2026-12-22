@@ -219,23 +219,6 @@
 
     .btn-maps { display: block; text-align: center; text-decoration: none; overflow-wrap: anywhere; background: #fff; color: #000; border-radius: 14px; padding: 16px; font-size: 16px; font-weight: 700; margin: 16px 0; }
 
-    .pick-share, #pickStory button, #pickStory a {
-      width: 100%; padding: 14px; border-radius: 14px; border: 1px solid #393939;
-      background: #141414; color: white; text-align: center; text-decoration: none;
-      line-height: 1.2; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
-    }
-    .pick-share { margin-bottom: 14px; }
-    .pick-share:hover, #pickStory a:hover { background: #222; }
-    .pick-note { font-size: 12px; line-height: 1.5; color: #aaa; margin-bottom: 16px; }
-    #pickStory { color: white; background: #101010; border: 1px solid #333; border-radius: 22px;
-      width: min(400px, 94vw); max-height: 95vh; margin: auto; padding: 18px; text-align: center; }
-    #pickStory::backdrop { background: rgb(0 0 0 / 85%); }
-    #pickStory h2 { font-size: 18px; margin: 4px 0 16px; }
-    #pickStory canvas { width: min(100%, 30vh); height: auto; border-radius: 12px; border: 1px solid #34241e; }
-    #pickStory p { font-size: 13px; color: #bbb; margin: 12px 0; }
-    #pickStory a:not([hidden]) { display: block; }
-    #pickStory button[data-share] { background: white; color: black; margin-bottom: 8px; }
-    #pickStory form button { border: 0; background: transparent; color: #ccc; padding-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -539,14 +522,6 @@
   <div class="legal-section"><h3>6. Contact</h3><p>Questions about privacy? Reach out via the app store listing or your account settings.</p></div>
 </div>
 
-<dialog id="pickStory" aria-labelledby="storyTitle">
-  <h2 id="storyTitle">Share your pick</h2>
-  <canvas width="1080" height="1920" aria-label="Story image preview"></canvas>
-  <p role="status"></p>
-  <button type="button" data-share hidden>Share image</button>
-  <a download="crave-pick.png" hidden>Download image</a>
-  <form method="dialog"><button>Close</button></form>
-</dialog>
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -882,7 +857,7 @@
       div.className = "top-pick fade-in";
       fillPick(div, data.top, "Group Top Pick");
       el.appendChild(div);
-      appendPickActions(el, data.top.name, true);
+      appendDishSearch(el, data.top.name);
     }
     if (data.restaurant) {
       var sh = document.createElement("div");
@@ -1261,147 +1236,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // The exported image receives only the dish name. No menu photo or profile data.
-  function drawPickStory(canvas, name, group) {
-    const ctx = canvas.getContext("2d");
-    const cream = "#fff7e7", orange = "#ff834d";
-    const glow = ctx.createRadialGradient(540, 670, 20, 540, 670, 720);
-    glow.addColorStop(0, "#442117");
-    glow.addColorStop(1, "#0c0b0b");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, 1080, 1920);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.lineCap = "round";
-    function stroke(path, color, width) {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.stroke(new Path2D(path));
-    }
-    function label(text, y, size, color, weight = 700) {
-      ctx.fillStyle = color;
-      ctx.font = weight + " " + size + "px Arial, sans-serif";
-      ctx.fillText(text, 540, y);
-    }
-    label("Crave", 293, 80, cream, 900);
-    // A domed serving dish, with a curved highlight and four-point glints.
-    ctx.save();
-    ctx.translate(540, 721);
-    ctx.rotate(-0.09);
-    ctx.fillStyle = orange;
-    ctx.beginPath();
-    ctx.arc(0, 0, 267, Math.PI, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(0, -298, 38, 0, Math.PI * 2);
-    ctx.fill();
-    stroke("M-312 36 H312", cream, 26);
-    stroke("M-236 83 H236", orange, 18);
-    stroke("M-204 -64 Q-180 -150 -98 -188", cream, 19);
-    stroke("M-62 -203 L-54 -205", cream, 19);
-    ctx.restore();
-    for (const [x,y,r] of [[210,531,54],[811,422,35],[882,587,61],[282,431,18]]) {
-      ctx.save();
-      ctx.translate(x,y);
-      ctx.scale(r,r);
-      ctx.fillStyle = cream;
-      ctx.fill(new Path2D("M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1Z"));
-      ctx.restore();
-    }
-    label(group ? "OUR GROUP PICK" : "MY CRAVE PICK", 946, 37, orange);
-    // Wrap at words, then graphemes for long words or scripts without spaces.
-    const clean = name.replace(/\s+/g, " ").trim().slice(0, 512);
-    const units = typeof Intl.Segmenter === "function"
-      ? Array.from(new Intl.Segmenter().segment(clean), item => item.segment)
-      : Array.from(clean);
-    let lines;
-    for (let size = 124; size >= 56; size -= 4) {
-      ctx.font = "900 " + size + "px Arial, sans-serif";
-      lines = [];
-      let line = "";
-      for (const unit of units) {
-        if (ctx.measureText(line + unit).width > 892) {
-          const space = line.lastIndexOf(" ");
-          const split = space > 0 && unit !== " " ? space : line.length;
-          lines.push(line.slice(0, split).trim());
-          line = line.slice(split).trimStart();
-        }
-        line = (line + unit).trimStart();
-      }
-      if (line) lines.push(line);
-      if (lines.length * size * 1.15 <= 460 || size === 56) {
-        if (lines.length > 7) {
-          lines.length = 7;
-          lines[6] += "…";
-        }
-        ctx.fillStyle = cream;
-        lines.forEach((text, i) =>
-          ctx.fillText(text, 540, 1240 + (i - (lines.length - 1) / 2) * size * 1.15, 892));
-        break;
-      }
-    }
-    stroke("M460 1530 H620", orange, 7);
-    label("crave4food.com", 1622, 48, cream);
-  }
-
-  function previewPick(name, group) {
-    const dialog = document.getElementById("pickStory");
-    const canvas = dialog.querySelector("canvas");
-    const share = dialog.querySelector("button[data-share]");
-    const download = dialog.querySelector("a");
-    const status = dialog.querySelector("[role=status]");
-    const current = new AbortController();
-    const signal = current.signal;
-    let objectUrl;
-    share.hidden = download.hidden = true;
-    share.disabled = false;
-    status.textContent = "Preparing image…";
-    dialog.addEventListener("close", () => {
-      current.abort();
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-      download.removeAttribute("href");
-      canvas.width = 1080;
-    }, { once: true });
-    dialog.showModal();
-    function failed() {
-      status.textContent = "Couldn’t create the image. Close and try again.";
-    }
-    try {
-      drawPickStory(canvas, name, group);
-      canvas.toBlob(blob => {
-        if (signal.aborted) return;
-        if (!blob) return failed();
-        objectUrl = URL.createObjectURL(blob);
-        download.href = objectUrl;
-        download.hidden = false;
-        status.textContent = "Save the image to post it to your Story.";
-        // Prepare the File before the tap so share() retains user activation.
-        let payload;
-        try {
-          if (!navigator.share || !navigator.canShare || !window.File) return;
-          payload = { files: [new File([blob], download.download, { type: "image/png" })] };
-          if (!navigator.canShare(payload)) return;
-        } catch { return; }
-        share.hidden = false;
-        status.textContent = "Share or save your Story image.";
-        share.addEventListener("click", async () => {
-          share.disabled = true;
-          try {
-            await navigator.share(payload);
-          } catch (error) {
-            if (!signal.aborted && error.name !== "AbortError") {
-              status.textContent = "Sharing unavailable. Saving the image instead.";
-              download.click();
-            }
-          } finally {
-            if (!signal.aborted) share.disabled = false;
-          }
-        }, { signal });
-      }, "image/png");
-    } catch { failed(); }
-  }
-
-  function appendPickActions(container, dish, group = false) {
+  function appendDishSearch(container, dish) {
     if (typeof dish !== "string" || !dish.trim()) return;
     var name = dish.trim();
     var url = new URL("https://www.google.com/maps/search/");
@@ -1414,10 +1249,6 @@
     link.rel = "noopener noreferrer";
     link.textContent = "Find " + name + " near you";
     container.appendChild(link);
-    const button = addText(container, "pick-share", "Share your pick", "button");
-    button.type = "button";
-    button.addEventListener("click", () => previewPick(name, group));
-    addText(container, "pick-note", "estimates only — confirm with staff / talk to your doctor.", "p");
   }
 
   function renderResults(data) {
@@ -1441,7 +1272,7 @@
       }
       fillPick(div, t, window._hasImage ? "Top pick" : "Top pick · tap for recipe");
       el.appendChild(div);
-      appendPickActions(el, t.name);
+      appendDishSearch(el, t.name);
     }
     if (Array.isArray(data.others) && data.others.length > 0) {
       var sh = document.createElement("div");
