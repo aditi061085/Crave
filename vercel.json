@@ -1,4 +1,14 @@
 {
-  "buildCommand": "mkdir -p dist && cp -R index.html icons manifest.json offline.html sw.js dist/",
-  "outputDirectory": "dist"
+  "buildCommand": "mkdir -p dist && cp -R ui index.html icons manifest.json offline.html sw.js dist/",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/quiz",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/craved/:city",
+      "destination": "/api/city?city=:city"
+    }
+  ]
 }

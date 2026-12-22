@@ -4,30 +4,12 @@ service cloud.firestore {
     match /users/{uid} {
       allow get, create, update, delete: if request.auth != null && request.auth.uid == uid;
     }
-
     match /sessions/{id} {
-      function member() {
-        return request.auth != null
-          && request.auth.token.firebase.sign_in_provider != 'anonymous'
-          && request.auth.uid in resource.data.members;
-      }
-      function submittingOwnEntry() {
-        let uid = request.auth.uid;
-        let old = resource.data.members;
-        let next = request.resource.data.members;
-        let entry = next[uid];
-        return resource.data.result == null
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-          && next.diff(old).affectedKeys().hasOnly([uid])
-          && entry.diff(old[uid]).affectedKeys().hasOnly(['craving','budget','hunger','submitted'])
-          && old[uid].submitted == false && entry.submitted == true
-          && entry.craving is string && entry.craving.size() > 0 && entry.craving.size() <= 300
-          && entry.hunger is int && entry.hunger >= 1 && entry.hunger <= 10
-          && entry.budget in [10,20,35,50];
-      }
-      allow get: if member();
-      allow update: if member() && submittingOwnEntry();
+      allow get: if request.auth != null && request.auth.uid in resource.data.members
+        && request.time < resource.data.expiresAt;
     }
-    // No other client access. Only Admin manages membership, results, invites and usage.
+    // journals (offers, meals), reminders, friendLinks, cityMonths and votes, groupInvites and private entries are Admin-only.
+    // All other operations and documents are server-only.
+    match /{document=**} { allow read, write: if false; }
   }
 }

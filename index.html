@@ -10,8 +10,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Crave" />
   <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KJTGKF1L3W"></script>
+
   <script>
+    if (!location.hash && !location.search && location.pathname === "/") {
+      const analytics = document.createElement("script");
+      analytics.src = "https://www.googletagmanager.com/gtag/js?id=G-KJTGKF1L3W";
+      document.head.appendChild(analytics);
+    }
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag("js", new Date());
@@ -219,7 +224,25 @@
 
     .btn-maps { display: block; text-align: center; text-decoration: none; overflow-wrap: anywhere; background: #fff; color: #000; border-radius: 14px; padding: 16px; font-size: 16px; font-weight: 700; margin: 16px 0; }
 
+    .pick-share, #pickStory button, #pickStory a {
+      width: 100%; padding: 14px; border-radius: 14px; border: 1px solid #393939;
+      background: #141414; color: white; text-align: center; text-decoration: none;
+      line-height: 1.2; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+    .pick-share { margin-bottom: 14px; }
+    .pick-share:hover, #pickStory a:hover { background: #222; }
+    .pick-note { font-size: 12px; line-height: 1.5; color: #aaa; margin-bottom: 16px; }
+    #pickStory { color: white; background: #101010; border: 1px solid #333; border-radius: 22px;
+      width: min(400px, 94vw); max-height: 95vh; margin: auto; padding: 18px; text-align: center; }
+    #pickStory::backdrop { background: rgb(0 0 0 / 85%); }
+    #pickStory h2 { font-size: 18px; margin: 4px 0 16px; }
+    #pickStory canvas { width: min(100%, 30vh); height: auto; border-radius: 12px; border: 1px solid #34241e; }
+    #pickStory p { font-size: 13px; color: #bbb; margin: 12px 0; }
+    #pickStory a:not([hidden]) { display: block; }
+    #pickStory button[data-share] { background: white; color: black; margin-bottom: 8px; }
+    #pickStory form button { border: 0; background: transparent; color: #ccc; padding-bottom: 4px; }
   </style>
+  <link rel="stylesheet" href="/ui/app.css">
 </head>
 <body>
 
@@ -303,6 +326,7 @@
       <div class="home-greeting" id="homeGreeting">What are you eating?</div>
       <div class="home-sub" id="homeSub">Choose how you want to order</div>
 
+      <div id="due"></div>
       <div class="home-card" onclick="startSolo()">
         <div class="home-card-icon">🍽</div>
         <div>
@@ -314,11 +338,12 @@
       <div class="home-card" id="groupCard" onclick="startGroup()">
         <div class="home-card-icon">👥</div>
         <div>
-          <div class="home-card-title">Group Order</div>
-          <div class="home-card-sub">Find the best pick for everyone</div>
+          <div class="home-card-title">Where should we eat?</div>
+          <div class="home-card-sub">One cuisine, a dish for each friend</div>
         </div>
         <div class="home-card-arrow">›</div>
       </div>
+      <div id="tools"></div>
     </div>
 
     <!-- STEP 1 -->
@@ -346,7 +371,7 @@
       <button class="back-btn" onclick="goBack()">← Back</button>
       <div class="step-label">Step 2 of 4</div>
       <div class="step-title">What are you feeling?</div>
-      <div class="step-sub">Tell us your craving, hunger level, and any allergies</div>
+      <div class="step-sub">Tell us your craving, hunger level, and any allergies</div><p class="hint" id="savedDiet"></p>
       <div class="field-group">
         <label class="field-label">I am craving</label>
         <input type="text" class="text-input" id="cravingInput" placeholder="e.g. something spicy, pasta, a big burger..." />
@@ -406,9 +431,9 @@
     <!-- GROUP SETUP -->
     <div id="stepGroup" class="fade-in hidden">
       <button class="back-btn" onclick="goHome()">← Back</button>
-      <div class="step-label">Group Order</div>
+      <div class="step-label">Where should we eat?</div>
       <div class="step-title">Invite your group</div>
-      <div class="step-sub">Share this link so everyone can add their cravings</div>
+      <div class="step-sub">Anyone with this link can join for 48 hours, until the host confirms. No sign-up needed.</div>
       <div class="share-box">
         <div class="share-url" id="shareUrl">Generating link...</div>
         <button class="share-copy-btn" onclick="copyShareLink()">Copy</button>
@@ -425,6 +450,10 @@
       <div class="step-title">What are you craving?</div>
       <div class="step-sub">Once everyone submits, the host will confirm and Crave finds the best match</div>
       <div class="field-group">
+        <label class="field-label">Display name<input class="text-input" maxlength="50" id="diner" placeholder="Your name or nickname"></label>
+        <label class="field-label">Diet<input class="text-input" maxlength="300" id="groupDiet" placeholder="e.g. vegetarian"></label>
+        <label class="field-label">Allergies<input class="text-input" maxlength="300" id="groupAllergies" placeholder="List all allergies"></label>
+        <p class="pick-note">Saved restrictions also apply. Others see your name and dish. Your preferences go to OpenAI. estimates only — confirm with staff / talk to your doctor.</p>
         <label class="field-label">I am craving</label>
         <input maxlength="300" type="text" class="text-input" id="groupCravingInput" placeholder="e.g. something spicy, pasta, sushi..." />
       </div>
@@ -448,7 +477,7 @@
 
     <!-- GROUP WAITING -->
     <div id="stepGroupWaiting" class="fade-in hidden">
-      <div class="step-label">Group Order</div>
+      <div class="step-label">Where should we eat?</div>
       <div class="step-title">Craving submitted!</div>
       <div class="step-sub">Once everyone submits, the host can confirm the order.</div>
       <div class="group-status">
@@ -514,7 +543,7 @@
   <button class="legal-back" onclick="hideLegal()">← Back</button>
   <div class="legal-title">Privacy Policy</div>
   <div class="legal-date">Last updated March 2026</div>
-  <div class="legal-section"><h3>1. What We Collect</h3><p>We collect your email address or Google account info when you sign in. We store daily usage by user ID. Group members can see each other’s names, preferences and group result. Anyone with the invite can sign in and join while the group is open. We temporarily process menu photos to generate recommendations.</p></div>
+  <div class="legal-section"><h3>1. What We Collect</h3><p>We collect your email address or Google account info when you sign in. We store daily usage by user ID. Group members see names and suggested dishes. Private preferences are sent to OpenAI for the group pick. Anyone with the invite can sign in and join while the group is open. Confirmed orders, saved diet preferences, optional linked glucose values, estimated ingredients and optional check-ins are stored under your account. Recent meal names and pattern summaries may be sent to OpenAI. Reminders use Firebase messaging when enabled. Sign in before logging to keep your history across devices. Guest history is tied to the current anonymous account. Optional city votes are stored by account for deduplication. Only grouped dish names are published. CSV files are processed in the browser. Only selected linked readings are saved. We temporarily process menu photos to generate recommendations.</p></div>
   <div class="legal-section"><h3>2. How We Use It</h3><p>Your information is used only to provide the Crave service. We do not sell your data or share it with advertisers.</p></div>
   <div class="legal-section"><h3>3. Location</h3><p>Crave does not request your device location. Opening a dish search sends the dish name to Google Maps, which may use your location settings.</p></div>
   <div class="legal-section"><h3>4. Photos</h3><p>Menu photos are sent to OpenAI for analysis and are not stored by Crave after your recommendation is generated.</p></div>
@@ -522,12 +551,20 @@
   <div class="legal-section"><h3>6. Contact</h3><p>Questions about privacy? Reach out via the app store listing or your account settings.</p></div>
 </div>
 
+<dialog id="pickStory" aria-labelledby="storyTitle">
+  <h2 id="storyTitle">Share your pick</h2>
+  <canvas width="1080" height="1920" aria-label="Story image preview"></canvas>
+  <p role="status"></p>
+  <button type="button" data-share hidden>Share image</button>
+  <a download="crave-pick.png" hidden>Download image</a>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
 <div class="toast" id="toast"></div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
   import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
-  import { getFirestore, doc, onSnapshot, updateDoc, FieldPath } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+  import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDRnuZVkPgBhgWcFDIjthWnWS_oF1X0bSU",
@@ -540,14 +577,17 @@
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  window.craveFirebase=app;
   const db = getFirestore(app);
   const provider = new GoogleAuthProvider();
 
   onAuthStateChanged(auth, function(user) {
     if (user) enterApp(user);
-    else showAuth();
+    else {
+      showAuth();
+      if (/^#(invite|match)=/.test(location.hash)) window.continueAsGuest();
+    }
     document.getElementById("guestBtn").disabled = false;
-    document.getElementById("guestBtn").hidden = location.hash.startsWith("#invite=");
   });
 
   window.continueAsGuest = async function() {
@@ -609,6 +649,7 @@
 
   window.signOutUser = async function() {
     document.getElementById("avatarDropdown").classList.add("hidden");
+    history.replaceState(null,"","/");
     await signOut(auth);
   };
 
@@ -627,6 +668,7 @@
       craving: craving,
       hunger: window._hunger || 5,
       budget: budgetVal,
+      offset:new Date().getTimezoneOffset(),
       allergies: allAllergies,
       hasImage: window._hasImage || false
     };
@@ -674,10 +716,6 @@
   }
 
   window.startGroup = async function() {
-    if (window._isGuest) {
-      showToast("Sign up to use group orders!");
-      return;
-    }
     var user = window._firebaseUser;
     if (!user) return;
     showLoading("Creating group session...", "Generating your shareable link");
@@ -699,10 +737,12 @@
     try {
       const group = await groupRequest({ action: "join", invite });
       window._groupSessionId = group.sessionId;
+      window._shareUrl=location.origin+"/#invite="+encodeURIComponent(invite);
       window._hostConfirmShown = false;
       showGroupInput();
       listenToSession(group.sessionId);
     } catch (error) {
+      history.replaceState(null,"","/");
       goHome();
       showToast(error.message);
     }
@@ -712,17 +752,18 @@
     var user = window._firebaseUser;
     var craving = document.getElementById("groupCravingInput").value.trim();
     if (!craving) { showToast("Enter your craving first"); return; }
-    var sessionRef = doc(db, "sessions", window._groupSessionId);
+
+    if(!document.getElementById("diner").value.trim()){showToast("Add a nickname");return;}
     const btn = document.getElementById("ctaBtn");
     btn.disabled = true;
     try {
-      await updateDoc(sessionRef,
-        new FieldPath("members", user.uid, "craving"), craving,
-        new FieldPath("members", user.uid, "hunger"), window._groupHunger || 5,
-        new FieldPath("members", user.uid, "budget"), window._groupBudget || 20,
-        new FieldPath("members", user.uid, "submitted"), true);
-    } catch {
-      showToast("Could not save your craving. Please retry.");
+      await groupRequest({action:"submit",sessionId:window._groupSessionId,craving,
+        name:document.getElementById("diner").value.trim()||"Diner",
+        diet:document.getElementById("groupDiet").value.trim(),
+        allergies:document.getElementById("groupAllergies").value.trim(),
+        hunger:window._groupHunger||5,budget:window._groupBudget||20});
+    } catch (e) {
+      showToast(e.message);
       btn.disabled = false;
     }
   };
@@ -750,7 +791,9 @@
     var sessionRef = doc(db, "sessions", sessionId);
     window._sessionUnsubscribe = onSnapshot(sessionRef, { includeMetadataChanges: true }, function(snap) {
       var data = snap.data();
-      if (!data || snap.metadata.fromCache) return;
+      if (!data || snap.metadata.fromCache || sessionId !== window._groupSessionId) return;
+      clearTimeout(window.groupExpiry);
+      window.groupExpiry=setTimeout(()=>{goHome();showToast("Group expired.");},Math.max(0,data.expiresAt.toMillis()-Date.now()));
       window._sessionData = data;
       var user = window._firebaseUser;
       if (!user || sessionId !== window._groupSessionId) return;
@@ -814,6 +857,7 @@
   }
 
   function showGroupSetup(invite) {
+    history.replaceState(null,"","/#invite="+encodeURIComponent(invite));
     hideAllSteps();
     document.getElementById("stepGroup").classList.remove("hidden");
     document.getElementById("progressBar").classList.add("hidden");
@@ -833,6 +877,8 @@
   function showGroupInput() {
     hideAllSteps();
     document.getElementById("stepGroupInput").classList.remove("hidden");
+    document.getElementById("diner").value=auth.currentUser.displayName||"";
+    document.getElementById("progressBar").classList.add("hidden");
     document.getElementById("ctaWrap").classList.remove("hidden");
     var btn = document.getElementById("ctaBtn");
     btn.style.display = "flex";
@@ -852,38 +898,37 @@
     document.getElementById("startOverBtn").classList.remove("hidden");
     var el = document.getElementById("groupResults");
     el.replaceChildren();
-    if (data.top) {
-      var div = document.createElement("div");
-      div.className = "top-pick fade-in";
-      fillPick(div, data.top, "Group Top Pick");
-      el.appendChild(div);
-      appendDishSearch(el, data.top.name);
+    if(data.conflict) addText(el,"top-pick","No shared match found. estimates only — confirm with staff / talk to your doctor.");
+    else {
+      addText(el,"pick-title",data.type);
+      appendPickActions(el,data.type,true);
+      for(const dish of data.dishes){
+        const card=addText(el,"top-pick");
+        addText(card,"pick-eyebrow",dish.person+(dish.uid===auth.currentUser.uid?" · You":""));
+        addText(card,"pick-title",dish.name);
+        if(dish.uid===auth.currentUser.uid) Journal.order(card,window._groupSessionId,0,true);
+      }
     }
-    if (data.restaurant) {
-      var sh = document.createElement("div");
-      sh.className = "section-head";
-      sh.textContent = "Restaurant type for the group";
-      el.appendChild(sh);
-      var a = document.createElement("p");
-      a.textContent = [data.restaurant.name, data.restaurant.reason].filter(Boolean).join(" — ");
-      el.appendChild(a);
-    }
+    addText(el,"btn-maps","Open Crave","a").href="/";
+    addText(el,"pick-note","Add to Home Screen from Safari’s Share menu or your browser’s Install menu.");
   }
 
-  window.copyShareLink = function() {
-    navigator.clipboard.writeText(window._shareUrl || "");
-    showToast("Link copied!");
+  window.copyShareLink = async function() {
+    const url=window._shareUrl;
+    if(!url)return;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("Link copied!");
+    } catch {
+      window.prompt("Copy your group link",url);
+    }
   };
 
   function enterApp(user) {
-    if (user.isAnonymous && location.hash.startsWith("#invite=")) {
-      showAuth();
-      document.getElementById("authError").textContent = "Sign in or create an account to join this group.";
-      return;
-    }
     window._isGuest = user.isAnonymous;
 
     window._firebaseUser = user;
+    Journal.start(user);
 
     document.getElementById("authScreen").classList.add("hidden");
     document.getElementById("appScreen").classList.remove("hidden");
@@ -892,14 +937,7 @@
       document.getElementById("avatarEl").textContent = "👤";
       document.getElementById("avatarDropdownName").textContent = "Guest";
       document.getElementById("signOutBtn").textContent = "Sign in / Sign up";
-      document.getElementById("groupCard").style.display = "none";
-
-      document.getElementById("homeGreeting").textContent = "Try Crave free";
-      document.getElementById("homeSub").textContent = "No account needed for solo picks";
-      goHome();
-      return;
-    }
-    if (user.photoURL && user.photoURL.startsWith("https://")) {
+    } else if (user.photoURL && user.photoURL.startsWith("https://")) {
       const image = document.createElement("img");
       image.referrerPolicy = "no-referrer";
       image.alt = "Profile";
@@ -908,8 +946,8 @@
     } else {
       avatar.textContent = (user.displayName || user.email || "U").charAt(0).toUpperCase();
     }
-    document.getElementById("avatarDropdownName").textContent = user.displayName || user.email || "Account";
-    document.getElementById("signOutBtn").textContent = "Sign out";
+    if (!user.isAnonymous) document.getElementById("avatarDropdownName").textContent = user.displayName || user.email || "Account";
+    if (!user.isAnonymous) document.getElementById("signOutBtn").textContent = "Sign out";
     document.getElementById("groupCard").style.display = "";
 
     var firstName = (user.displayName || "").split(" ")[0] || "there";
@@ -923,11 +961,15 @@
   }
 
   function showAuth() {
+    if(location.pathname.replace(/\/$/,"")!=="/quiz") Journal.stop();
     if (window._sessionUnsubscribe) window._sessionUnsubscribe();
+    clearTimeout(window.groupExpiry);
     window._groupSessionId = null;
     window._sessionUnsubscribe = null;
     window._sessionData = null;
+    document.getElementById("pickStory").close();
     window._firebaseUser = null;
+    document.getElementById("loadingScreen").classList.add("hidden");
     window._isGuest = false;
     document.getElementById("authScreen").classList.remove("hidden");
     document.getElementById("appScreen").classList.add("hidden");
@@ -1022,11 +1064,15 @@
   }
 
   function goHome() {
+    clearTimeout(window.groupExpiry);
+    for(const key of ["diner","groupDiet","groupAllergies"])document.getElementById(key).value="";
     if (window._groupSessionId && location.hash.startsWith("#invite="))
       history.replaceState(null, "", location.pathname);
     window._groupSessionId = null;
     window._shareUrl = "";
     document.getElementById("groupCravingInput").value = "";
+    document.getElementById("shareUrl").textContent="";
+    for(const id of ["groupMembers","groupMembersWaiting","groupMembersConfirm"])document.getElementById(id).replaceChildren();
     document.getElementById("cravingInput").value = "";
     document.getElementById("results").replaceChildren();
     document.getElementById("groupResults").replaceChildren();
@@ -1063,6 +1109,8 @@
 
   function startSolo() {
     step = 1;
+    const saved=Journal.preferences();
+    document.getElementById("savedDiet").textContent=[saved.diet,...saved.modes,saved.allergies].filter(Boolean).join(" · ");
     hideAllSteps();
     document.getElementById("step1").classList.remove("hidden");
     document.getElementById("progressBar").classList.remove("hidden");
@@ -1236,7 +1284,147 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function appendDishSearch(container, dish) {
+  // The exported image receives only the dish name. No menu photo or profile data.
+  function drawPickStory(canvas, name, group, headline) {
+    const ctx = canvas.getContext("2d");
+    const cream = "#fff7e7", orange = "#ff834d";
+    const glow = ctx.createRadialGradient(540, 670, 20, 540, 670, 720);
+    glow.addColorStop(0, "#442117");
+    glow.addColorStop(1, "#0c0b0b");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 1080, 1920);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineCap = "round";
+    function stroke(path, color, width) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke(new Path2D(path));
+    }
+    function label(text, y, size, color, weight = 700) {
+      ctx.fillStyle = color;
+      ctx.font = weight + " " + size + "px Arial, sans-serif";
+      ctx.fillText(text, 540, y, 890);
+    }
+    label("Crave", 293, 80, cream, 900);
+    // A domed serving dish, with a curved highlight and four-point glints.
+    ctx.save();
+    ctx.translate(540, 721);
+    ctx.rotate(-0.09);
+    ctx.fillStyle = orange;
+    ctx.beginPath();
+    ctx.arc(0, 0, 267, Math.PI, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, -298, 38, 0, Math.PI * 2);
+    ctx.fill();
+    stroke("M-312 36 H312", cream, 26);
+    stroke("M-236 83 H236", orange, 18);
+    stroke("M-204 -64 Q-180 -150 -98 -188", cream, 19);
+    stroke("M-62 -203 L-54 -205", cream, 19);
+    ctx.restore();
+    for (const [x,y,r] of [[210,531,54],[811,422,35],[882,587,61],[282,431,18]]) {
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(r,r);
+      ctx.fillStyle = cream;
+      ctx.fill(new Path2D("M0 -1 Q0 0 1 0 Q0 0 0 1 Q0 0 -1 0 Q0 0 0 -1Z"));
+      ctx.restore();
+    }
+    label(headline || (group ? "OUR GROUP PICK" : "MY CRAVE PICK"), 946, 37, orange);
+    // Wrap at words, then graphemes for long words or scripts without spaces.
+    const clean = name.replace(/\s+/g, " ").trim().slice(0, 512);
+    const units = typeof Intl.Segmenter === "function"
+      ? Array.from(new Intl.Segmenter().segment(clean), item => item.segment)
+      : Array.from(clean);
+    let lines;
+    for (let size = 124; size >= 56; size -= 4) {
+      ctx.font = "900 " + size + "px Arial, sans-serif";
+      lines = [];
+      let line = "";
+      for (const unit of units) {
+        if (ctx.measureText(line + unit).width > 892) {
+          const space = line.lastIndexOf(" ");
+          const split = space > 0 && unit !== " " ? space : line.length;
+          lines.push(line.slice(0, split).trim());
+          line = line.slice(split).trimStart();
+        }
+        line = (line + unit).trimStart();
+      }
+      if (line) lines.push(line);
+      if (lines.length * size * 1.15 <= 460 || size === 56) {
+        if (lines.length > 7) {
+          lines.length = 7;
+          lines[6] += "…";
+        }
+        ctx.fillStyle = cream;
+        lines.forEach((text, i) =>
+          ctx.fillText(text, 540, 1240 + (i - (lines.length - 1) / 2) * size * 1.15, 892));
+        break;
+      }
+    }
+    stroke("M460 1530 H620", orange, 7);
+    label("crave4food.com", 1622, 48, cream);
+  }
+
+  function previewPick(name, group, headline) {
+    const dialog = document.getElementById("pickStory");
+    const canvas = dialog.querySelector("canvas");
+    const share = dialog.querySelector("button[data-share]");
+    const download = dialog.querySelector("a");
+    const status = dialog.querySelector("[role=status]");
+    const current = new AbortController();
+    const signal = current.signal;
+    let objectUrl;
+    share.hidden = download.hidden = true;
+    share.disabled = false;
+    status.textContent = "Preparing image…";
+    dialog.addEventListener("close", () => {
+      current.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      download.removeAttribute("href");
+      canvas.width = 1080;
+    }, { once: true });
+    dialog.showModal();
+    function failed() {
+      status.textContent = "Couldn’t create the image. Close and try again.";
+    }
+    try {
+      drawPickStory(canvas, name, group, headline);
+      canvas.toBlob(blob => {
+        if (signal.aborted) return;
+        if (!blob) return failed();
+        objectUrl = URL.createObjectURL(blob);
+        download.href = objectUrl;
+        download.hidden = false;
+        status.textContent = "Save the image to post it to your Story.";
+        // Prepare the File before the tap so share() retains user activation.
+        let payload;
+        try {
+          if (!navigator.share || !navigator.canShare || !window.File) return;
+          payload = { files: [new File([blob], download.download, { type: "image/png" })] };
+          if (!navigator.canShare(payload)) return;
+        } catch { return; }
+        share.hidden = false;
+        status.textContent = "Share or save your Story image.";
+        share.addEventListener("click", async () => {
+          share.disabled = true;
+          try {
+            await navigator.share(payload);
+          } catch (error) {
+            if (!signal.aborted && error.name !== "AbortError") {
+              status.textContent = "Sharing unavailable. Saving the image instead.";
+              download.click();
+            }
+          } finally {
+            if (!signal.aborted) share.disabled = false;
+          }
+        }, { signal });
+      }, "image/png");
+    } catch { failed(); }
+  }
+
+  function appendPickActions(container, dish, group = false) {
     if (typeof dish !== "string" || !dish.trim()) return;
     var name = dish.trim();
     var url = new URL("https://www.google.com/maps/search/");
@@ -1247,8 +1435,12 @@
     link.href = url.href;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Find " + name + " near you";
+    link.textContent = group ? "Find it near you" : "Find " + name + " near you";
     container.appendChild(link);
+    const button = addText(container, "pick-share", "Share your pick", "button");
+    button.type = "button";
+    button.addEventListener("click", () => previewPick(name, group));
+    addText(container, "pick-note", "estimates only — confirm with staff / talk to your doctor.", "p");
   }
 
   function renderResults(data) {
@@ -1256,7 +1448,21 @@
     el.replaceChildren();
     var errBox = document.getElementById("errorBox");
     errBox.classList.add("hidden");
+    for(const flag of data.flags||[])addText(el,"hint",flag);
+
+    if(data.menu?.length){
+      const box=addText(el,"","", "details");
+      box.className="panel";
+      addText(box,"","Translated menu · "+data.menu.length+" items","summary");
+      for(const item of data.menu){
+        addText(box,"hint",item.original);
+        addText(box,"",item.english,"strong");
+        addText(box,"hint",item.explanation);
+      }
+      addText(box,"pick-note","estimates only — confirm with staff / talk to your doctor.");
+    }
     if (data.error) {
+      addText(el,"pick-note","estimates only — confirm with staff / talk to your doctor.");
       errBox.classList.remove("hidden");
       errBox.textContent = data.error;
       return;
@@ -1272,14 +1478,15 @@
       }
       fillPick(div, t, window._hasImage ? "Top pick" : "Top pick · tap for recipe");
       el.appendChild(div);
-      appendDishSearch(el, t.name);
+      Journal.order(el,data.id,0);
+      appendPickActions(el, t.name);
     }
     if (Array.isArray(data.others) && data.others.length > 0) {
       var sh = document.createElement("div");
       sh.className = "section-head";
       sh.textContent = "Also worth ordering";
       el.appendChild(sh);
-      data.others.forEach(function(d) {
+      data.others.forEach(function(d,i) {
         if (!d || typeof d.name !== "string") return;
         var dc = document.createElement(window._hasImage ? "div" : "a");
         dc.className = "dish-card fade-in";
@@ -1296,6 +1503,7 @@
         addText(pills, "dpill", d.match + " match", "span");
         if (!window._hasImage) addText(pills, "dpill recipe-pill", "↗ recipe", "span");
         el.appendChild(dc);
+        Journal.order(el,data.id,i+1);
       });
     }
 
@@ -1330,5 +1538,8 @@
     });
   }
 </script>
+<dialog id="workspace" class="studio"><form method="dialog"><button class="close">Close</button></form><section id="sheet"></section></dialog>
+<script src="/ui/glucose.js"></script>
+<script src="/ui/app.js"></script>
 </body>
 </html>
