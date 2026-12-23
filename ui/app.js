@@ -7,7 +7,8 @@ const Journal = (() => {
     state = { meals: [], patterns: [] },
     timer,
     generation = 0;
-  const node = (p, text = "", tag = "p", cls = "") => addText(p, cls, text, tag);
+  const node = (p, text = "", tag = "p", cls = "") =>
+    addText(p, cls, text, tag);
   function button(p, label, run, hot = false) {
     const b = node(p, label, "button", "action" + (hot ? " hot" : ""));
     b.type = "button";
@@ -52,7 +53,10 @@ const Journal = (() => {
     const token = await user.getIdToken();
     const r = await fetch("/api/" + path, {
       method: "POST",
-      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      headers: {
+        Authorization: "Bearer " + token,
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(body),
     });
     const data = await r.json();
@@ -67,6 +71,9 @@ const Journal = (() => {
     state = { meals: [], patterns: [] };
     sheet.replaceChildren();
     dialog.close();
+    $("dietSummary").textContent = "Set your preferences";
+    $("wrappedTab").hidden = true;
+    $("dietEdit").disabled = true;
     $("tools").replaceChildren();
     $("due").replaceChildren();
   }
@@ -78,7 +85,9 @@ const Journal = (() => {
     home();
     if (location.hash === "#checkin") {
       history.replaceState(null, "", location.pathname);
-      const pending = state.meals.find((meal) => !meal.feeling && meal.due <= Date.now());
+      const pending = state.meals.find(
+        (meal) => !meal.feeling && meal.due <= Date.now(),
+      );
       if (pending) check(pending);
       else historyView();
     }
@@ -103,7 +112,15 @@ const Journal = (() => {
     const tools = $("tools");
     tools.replaceChildren();
     button(tools, "My meals", historyView);
+    const pref = preferences();
+    $("dietEdit").disabled = false;
+    $("dietSummary").textContent =
+      [pref.allergies, pref.diet, ...pref.modes].filter(Boolean).join(" · ") ||
+      "Set your preferences";
     wrapped(tools);
+    const latest = tools.querySelector(".hot");
+    $("wrappedTab").hidden = !latest;
+    $("wrappedTab").onclick = () => latest?.click();
     button(tools, "Food preferences", profile);
     button(tools, "Server card", serverCard);
     button(tools, "Match a friend", () => quiz("host"));
@@ -161,7 +178,9 @@ const Journal = (() => {
     const p = panel("For the kitchen");
     dialog.classList.add("full");
     const a = state.profile.allergies || "Not specified";
-    const d = [state.profile.diet, ...state.profile.modes].filter(Boolean).join(", ") || "Not specified";
+    const d =
+      [state.profile.diet, ...state.profile.modes].filter(Boolean).join(", ") ||
+      "Not specified";
     const languages = choice(p, "Show in", [
       "English",
       "Spanish",
@@ -188,7 +207,8 @@ const Journal = (() => {
       node(target, card.allergies, "h3");
       node(target, card.diet, "h3");
       node(target, card.question);
-      if (card !== original) node(target, original.allergies + " / " + original.diet);
+      if (card !== original)
+        node(target, original.allergies + " / " + original.diet);
     }
     show(original);
     languages.onchange = async () => {
@@ -207,7 +227,7 @@ const Journal = (() => {
       }
     };
     node(p, "Check the translation before relying on it. " + note);
-    node(p, "Crave", "strong");
+    node(p, "crave", "strong", "brand");
   }
   function personality(text) {
     const labels = [
@@ -218,9 +238,12 @@ const Journal = (() => {
       [/fresh|salad|fruit/i, "The Garden Explorer"],
       [/soup|noodle|comfort/i, "The Comfort Collector"],
     ];
-    return labels.find(([test]) => test.test(text))?.[1] || "The Flavor Explorer";
+    return (
+      labels.find(([test]) => test.test(text))?.[1] || "The Flavor Explorer"
+    );
   }
-  const month = (t) => new Date(t).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const month = (t) =>
+    new Date(t).toLocaleDateString("en-US", { month: "long", year: "numeric" });
   function wrapped(p) {
     const groups = new Map();
     for (const m of state.meals) {
@@ -229,7 +252,8 @@ const Journal = (() => {
       groups.get(k).push(m);
     }
     for (const [k, meals] of groups)
-      if (meals.length >= 3) button(p, k + " Wrapped", () => slides(k, meals), true);
+      if (meals.length >= 3)
+        button(p, k + " Wrapped", () => slides(k, meals), true);
   }
   function slides(k, meals) {
     const p = panel("Crave Wrapped");
@@ -256,37 +280,62 @@ const Journal = (() => {
     page(
       "02   /   TOP CUISINE",
       top("cuisine"),
-      "Most adventurous pick · " + meals.reduce((a, b) => (a.adventure >= b.adventure ? a : b)).name,
+      "Most adventurous pick · " +
+        meals.reduce((a, b) => (a.adventure >= b.adventure ? a : b)).name,
     );
     const tracked = meals.filter((m) => m.feeling);
     if (tracked.length >= 3)
       page(
         "03   /   YOUR CHECK-INS",
-        tracked.filter((m) => m.feeling.includes("satisfied")).length + " of " + tracked.length,
+        tracked.filter((m) => m.feeling.includes("satisfied")).length +
+          " of " +
+          tracked.length,
         "Meals you marked satisfying. " + note,
       );
     const last = page("YOUR CRAVING PERSONALITY", title, "Crave · " + k);
-    button(last, "Share my Story", () => previewPick(title, false, k.toUpperCase() + " WRAPPED"));
+    button(last, "Share my Story", () =>
+      previewPick(title, false, k.toUpperCase() + " WRAPPED"),
+    );
     const nav = node(p, "", "div", "row");
     for (const [label, n] of [
       ["Previous", -1],
       ["Next", 1],
     ])
-      button(nav, label, () => track.scrollBy({ left: n * track.clientWidth, behavior: "smooth" }));
+      button(nav, label, () =>
+        track.scrollBy({ left: n * track.clientWidth, behavior: "smooth" }),
+      );
   }
   function due() {
     const el = $("due");
     el.replaceChildren();
-    const pending = state.meals.filter((m) => !m.feeling && m.due <= Date.now());
+    const pending = state.meals.filter(
+      (m) => !m.feeling && m.due <= Date.now(),
+    );
     if (pending.length)
       button(
         el,
-        "Check in · " + pending[0].name + (pending.length > 1 ? " +" + (pending.length - 1) : ""),
+        "Check in · " +
+          pending[0].name +
+          (pending.length > 1 ? " +" + (pending.length - 1) : ""),
         () => check(pending[0]),
       );
   }
   const pattern = (x) =>
-    x.ingredient + " · " + x.feeling + " after " + x.count + " of " + x.total + " meals";
+    x.ingredient +
+    " · " +
+    x.feeling +
+    " after " +
+    x.count +
+    " of " +
+    x.total +
+    " meals";
+  function showMemory(parent) {
+    const insight = state.patterns?.[0];
+    if (!insight) return;
+    const card = node(parent, "", "aside", "memory");
+    node(card, "Crave remembers", "strong");
+    node(card, pattern(insight), "p");
+  }
   function historyView() {
     const p = panel("My meals");
     if (account.isAnonymous)
@@ -296,7 +345,8 @@ const Journal = (() => {
       );
     node(p, "Personal observations, not causes. " + note);
     state.patterns.forEach((x) => node(p, pattern(x), "div", "panel"));
-    if (!state.meals.length) node(p, "Tap “I ordered this” on a pick to start your journal.");
+    if (!state.meals.length)
+      node(p, "Tap “I ordered this” on a pick to start your journal.");
     for (const m of state.meals) {
       const card = node(p, "", "div", "panel");
       node(card, m.name, "strong");
@@ -306,7 +356,13 @@ const Journal = (() => {
       else if (m.due <= Date.now()) button(card, "Check in", () => check(m));
       else {
         node(card, "Check in at " + new Date(m.due).toLocaleTimeString());
-        if (state.pushEnabled && state.vapid && "Notification" in window && "PushManager" in window && "serviceWorker" in navigator)
+        if (
+          state.pushEnabled &&
+          state.vapid &&
+          "Notification" in window &&
+          "PushManager" in window &&
+          "serviceWorker" in navigator
+        )
           button(card, "Set reminder", () => reminders(m.id));
       }
     }
@@ -327,14 +383,16 @@ const Journal = (() => {
       for (const opt of opts)
         button(row, opt, (b) => {
           answers[i] = opt;
-          for (const item of row.children) item.setAttribute("aria-pressed", String(item === b));
+          for (const item of row.children)
+            item.setAttribute("aria-pressed", String(item === b));
         });
     });
     button(
       p,
       "Save check-in",
       async () => {
-        if (answers.filter(Boolean).length !== 4) throw Error("Choose one answer in each row.");
+        if (answers.filter(Boolean).length !== 4)
+          throw Error("Choose one answer in each row.");
         await api({ action: "check", id: m.id, feeling: answers });
         await load();
         dialog.close();
@@ -347,11 +405,17 @@ const Journal = (() => {
   async function reminders(id) {
     if ((await Notification.requestPermission()) !== "granted")
       throw Error("You can still check in on the home screen.");
-    const sdk = await import("https://www.gstatic.com/firebasejs/10.11.0/firebase-messaging.js");
+    const sdk =
+      await import("https://www.gstatic.com/firebasejs/10.11.0/firebase-messaging.js");
     const messaging = sdk.getMessaging(window.craveFirebase);
     const registration = await Promise.race([
       navigator.serviceWorker.ready,
-      new Promise((_, reject) => setTimeout(() => reject(Error("Notifications unavailable. Check in from Home.")), 12000))
+      new Promise((_, reject) =>
+        setTimeout(
+          () => reject(Error("Notifications unavailable. Check in from Home.")),
+          12000,
+        ),
+      ),
     ]);
     const token = await sdk.getToken(messaging, {
       vapidKey: state.vapid,
@@ -372,7 +436,8 @@ const Journal = (() => {
     )
       return;
     try {
-      const sdk = await import("https://www.gstatic.com/firebasejs/10.11.0/firebase-messaging.js");
+      const sdk =
+        await import("https://www.gstatic.com/firebasejs/10.11.0/firebase-messaging.js");
       if (!listening && (await sdk.isSupported())) {
         sdk.onMessage(sdk.getMessaging(window.craveFirebase), () => {
           if (account) {
@@ -395,7 +460,8 @@ const Journal = (() => {
       }
       await api({ action: "order", id, index, group });
       await load();
-      for (const other of container.querySelectorAll(".order-meal")) other.hidden = other !== b;
+      for (const other of container.querySelectorAll(".order-meal"))
+        other.hidden = other !== b;
       b.dataset.saved = "1";
       b.textContent = "Meal logged · View";
       const p = panel("Meal logged");
@@ -411,7 +477,11 @@ const Journal = (() => {
         "PushManager" in window
       )
         button(p, "Remind me in two hours", () => reminders(id), true);
-      else if (state.pushEnabled && state.vapid) node(p, "On iPhone, use Share → Add to Home Screen and open Crave from the icon.");
+      else if (state.pushEnabled && state.vapid)
+        node(
+          p,
+          "On iPhone, use Share → Add to Home Screen and open Crave from the icon.",
+        );
       button(p, "View meals", historyView);
       button(p, "Contribute to a city list", () => {
         const box = panel("City picks");
@@ -429,7 +499,12 @@ const Journal = (() => {
           "Submit my vote",
           async () => {
             if (!city.selectedIndex) throw Error("Pick a city first.");
-            await api({ action: "city", id, city: city.value, friendly: friendly.checked });
+            await api({
+              action: "city",
+              id,
+              city: city.value,
+              friendly: friendly.checked,
+            });
             panel("Vote saved");
             node(
               box,
@@ -442,7 +517,13 @@ const Journal = (() => {
     }).classList.add("order-meal");
   }
   const questions = [
-    ["What sounds good?", "Spicy noodles", "Cheesy pasta", "Fresh sushi", "Crunchy tacos"],
+    [
+      "What sounds good?",
+      "Spicy noodles",
+      "Cheesy pasta",
+      "Fresh sushi",
+      "Crunchy tacos",
+    ],
     ["Pick a sauce", "Chili lime", "Pesto", "Miso", "Salsa verde"],
     ["Choose a side", "Papaya salad", "Garlic bread", "Edamame", "Street corn"],
     ["What texture wins?", "Silky", "Creamy", "Light", "Crispy"],
@@ -452,7 +533,9 @@ const Journal = (() => {
     const picks = [];
     function ask(i) {
       const [q, ...answers] = questions[i];
-      const p = panel(mode === "public" ? "What’s your craving personality?" : "Taste match");
+      const p = panel(
+        mode === "public" ? "What’s your craving personality?" : "Taste match",
+      );
       node(p, "30 seconds · " + (i + 1) + " / 5");
       node(p, q, "strong");
       for (const [n, answer] of answers.entries())
@@ -460,7 +543,9 @@ const Journal = (() => {
           picks[i] = n;
           if (i < 4) return ask(i + 1);
           if (mode === "public") {
-            const counts = [0, 1, 2, 3].map((j) => picks.filter((v) => v === j).length);
+            const counts = [0, 1, 2, 3].map(
+              (j) => picks.filter((v) => v === j).length,
+            );
             const title = [
               "The Spice Seeker",
               "The Cheese Chaser",
@@ -478,11 +563,17 @@ const Journal = (() => {
             node(result, "Try Crave", "a", "btn-maps").href = "/";
             button(result, "Play again", () => quiz("public"));
           } else if (mode === "host") {
-            const link = await api({ action: "create", answers: picks }, "friends");
+            const link = await api(
+              { action: "create", answers: picks },
+              "friends",
+            );
             location.hash = "match=" + link.code;
             match(link.code);
           } else {
-            const answer = await api({ action: "answer", code, answers: picks }, "friends");
+            const answer = await api(
+              { action: "answer", code, answers: picks },
+              "friends",
+            );
             match(code, answer);
           }
         });
@@ -503,7 +594,12 @@ const Journal = (() => {
       if (data.quiz) return quiz("friend", code);
       if (data.result) {
         node(p, data.result.score + "% food-compatible", "strong");
-        node(p, "Try " + data.result.cuisine + " together. Based on shared quiz answers, just for fun.");
+        node(
+          p,
+          "Try " +
+            data.result.cuisine +
+            " together. Based on shared quiz answers, just for fun.",
+        );
         node(p, "Open Crave", "a", "btn-maps").href = "/";
         return;
       }
@@ -556,11 +652,16 @@ const Journal = (() => {
         (b.glucose.baseline ? change(b.glucose) : -Infinity) -
         (a.glucose.baseline ? change(a.glucose) : -Infinity),
     );
-    if (rows.length) node(p, "Largest to smallest recorded change · mg/dL", "strong");
+    if (rows.length)
+      node(p, "Largest to smallest recorded change · mg/dL", "strong");
     for (const m of rows) {
       const g = m.glucose;
       const card = node(p, "", "div", "panel");
-      node(card, m.name + " · " + new Date(m.time).toLocaleDateString(), "strong");
+      node(
+        card,
+        m.name + " · " + new Date(m.time).toLocaleDateString(),
+        "strong",
+      );
       node(
         card,
         g.baseline
@@ -580,7 +681,9 @@ const Journal = (() => {
       });
     }
     const unit = choice(p, "Reading units", ["mg/dL", "mmol/L"]);
-    const names = state.meals.map((m) => m.name + " · " + new Date(m.time).toLocaleString());
+    const names = state.meals.map(
+      (m) => m.name + " · " + new Date(m.time).toLocaleString(),
+    );
     const meal = choice(p, "Meal", names);
     const before = field(p, "At meal start (optional)", "number");
     const after = field(p, "After meal", "number");
@@ -588,7 +691,9 @@ const Journal = (() => {
       p,
       "Time of reading",
       "datetime-local",
-      new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16),
+      new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 16),
     );
     node(p, "Saving replaces the selected meal’s previous values.");
     button(
@@ -599,7 +704,10 @@ const Journal = (() => {
         const baseline = before.value
           ? { time: m.time, value: Glucose.normalize(before.value, unit.value) }
           : null;
-        const peak = { time: +new Date(time.value), value: Glucose.normalize(after.value, unit.value) };
+        const peak = {
+          time: +new Date(time.value),
+          value: Glucose.normalize(after.value, unit.value),
+        };
         await saveReadings([{ id: m.id, baseline, peak }]);
       },
       true,
@@ -624,35 +732,54 @@ const Journal = (() => {
         0,
         headers.findIndex((x) => /timestamp|date|time/i.test(x)),
       );
-      const clock = choice(area, "Separate time column", ["Already included", ...columns]);
+      const clock = choice(area, "Separate time column", [
+        "Already included",
+        ...columns,
+      ]);
       const v = choice(area, "Glucose column", columns);
       v.selectedIndex = Math.max(
         0,
         headers.findIndex((x) => /glucose|mg\/dl|mmol|reading/i.test(x)),
       );
-      const format = choice(area, "Non-ISO date order", ["Month first", "Day first"]);
+      const format = choice(area, "Non-ISO date order", [
+        "Month first",
+        "Day first",
+      ]);
       const preview = node(area, "", "div");
-      for (const el of [clock, t, v, format]) el.onchange = () => preview.replaceChildren();
+      for (const el of [clock, t, v, format])
+        el.onchange = () => preview.replaceChildren();
       button(area, "Preview matches", () => {
         preview.replaceChildren();
         if (
           (/mmol/i.test(headers[v.selectedIndex]) && unit.value !== "mmol/L") ||
-          (/mg\s*\/\s*dl/i.test(headers[v.selectedIndex]) && unit.value !== "mg/dL")
+          (/mg\s*\/\s*dl/i.test(headers[v.selectedIndex]) &&
+            unit.value !== "mg/dL")
         )
-          throw Error("Choose the units shown in the CSV header and read the file again.");
+          throw Error(
+            "Choose the units shown in the CSV header and read the file again.",
+          );
         const points = data
           .map((r) => ({
             time: Glucose.timestamp(
-              (r[t.selectedIndex] || "") + (clock.selectedIndex ? " " + r[clock.selectedIndex - 1] : ""),
+              (r[t.selectedIndex] || "") +
+                (clock.selectedIndex ? " " + r[clock.selectedIndex - 1] : ""),
               format.value,
             ),
             value: Glucose.normalize(r[v.selectedIndex], unit.value),
           }))
-          .filter((x) => Number.isFinite(x.time) && Number.isFinite(x.value) && x.time <= Date.now());
+          .filter(
+            (x) =>
+              Number.isFinite(x.time) &&
+              Number.isFinite(x.value) &&
+              x.time <= Date.now(),
+          );
         const batch = Glucose.link(state.meals, points);
         node(
           preview,
-          points.length + " usable rows · " + batch.length + " matched meals. Values shown in mg/dL.",
+          points.length +
+            " usable rows · " +
+            batch.length +
+            " matched meals. Values shown in mg/dL.",
         );
         for (const item of batch)
           node(
@@ -666,7 +793,12 @@ const Journal = (() => {
               item.peak.value,
           );
         if (batch.length)
-          button(preview, "Replace readings for these meals", () => saveReadings(batch), true);
+          button(
+            preview,
+            "Replace readings for these meals",
+            () => saveReadings(batch),
+            true,
+          );
       });
     });
   }
@@ -679,5 +811,5 @@ const Journal = (() => {
   function preferences() {
     return state.profile || { diet: "", allergies: "", modes: [] };
   }
-  return { start, stop, order, preferences };
+  return { start, stop, order, preferences, profile, showMemory };
 })();

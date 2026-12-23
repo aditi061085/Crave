@@ -24,8 +24,12 @@ module.exports = async (req, res) => {
   res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${title}</title><meta name="description" content="See this month’s most craved dishes in ${city}, including ${summary.top.slice(0, 3).join(", ")}.">
   <link rel="canonical" href="https://crave4food.com/craved/${slug(city)}">
-  <style>body{font:18px/1.55 system-ui;background:#090909;color:#fff;max-width:620px;margin:6vh auto;padding:24px}a,li::marker{color:#ffa675}li{border-bottom:1px solid #333;padding:12px}p{color:#bbb}h1{line-height:1.12}</style></head>
-  <body><a href="/">Crave</a> · ${period}<h1>Most craved in ${city}</h1>
+  <link rel="icon" href="/icons/bowl.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/ui/app.css"></head>
+  <body class="city"><a class="brand" href="/"><img src="/icons/bowl.svg" width="40" height="40" alt="">crave</a> · ${period}<h1>Most craved in ${city}</h1>
   <p>Ranked by the latest order each participating account chose to share this month.</p>${list(summary.top)}
   <h2>Allergy-friendly picks reported by diners</h2>
   ${summary.friendly.length ? list(summary.friendly) : "<p>Not enough reports yet.</p>"}

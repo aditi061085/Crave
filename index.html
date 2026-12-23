@@ -4,8 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Crave</title>
+  <link rel="icon" href="/icons/bowl.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#15110E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Crave" />
@@ -22,226 +26,6 @@
     gtag("js", new Date());
     gtag("config", "G-KJTGKF1L3W", { page_location: location.origin + location.pathname });
   </script>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --bg: #000; --card: #0f0f0f; --card2: #161616;
-      --border: #222; --text: #fff; --muted: #555; --muted2: #888;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-      background: var(--bg); color: var(--text);
-      min-height: 100vh; overflow-x: hidden;
-    }
-    .auth-screen {
-      min-height: 100vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: flex-end;
-      padding: 40px 28px 64px;
-    }
-    .auth-content { width: 100%; max-width: 400px; }
-    .auth-logo { text-align: center; margin-bottom: 48px; }
-    .auth-logo-icon {
-      width: 80px; height: 80px; background: #111;
-      border: 1px solid #222; border-radius: 22px;
-      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;
-    }
-    .auth-title { font-size: 44px; font-weight: 800; letter-spacing: -2px; color: #fff; }
-    .auth-sub { color: var(--muted2); font-size: 15px; margin-top: 8px; line-height: 1.6; }
-    .btn-primary {
-      width: 100%; background: #fff; color: #000; border: none;
-      border-radius: 14px; padding: 16px; font-size: 16px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      gap: 10px; margin-bottom: 12px; transition: opacity 0.15s; font-family: inherit;
-    }
-    .btn-primary:hover { opacity: 0.88; }
-    .btn-secondary {
-      width: 100%; background: transparent; color: #fff;
-      border: 1px solid #222; border-radius: 14px; padding: 16px;
-      font-size: 16px; font-weight: 600; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      gap: 10px; margin-bottom: 12px; transition: border-color 0.15s; font-family: inherit;
-    }
-    .btn-secondary:hover { border-color: #444; }
-    .btn-guest {
-      width: 100%; background: transparent; color: #555;
-      border: 1px solid #1a1a1a; border-radius: 14px; padding: 14px;
-      font-size: 15px; font-weight: 600; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      gap: 10px; margin-bottom: 12px; transition: border-color 0.15s; font-family: inherit;
-    }
-    .btn-guest:hover { border-color: #333; color: #888; }
-    .google-icon {
-      width: 20px; height: 20px; flex-shrink: 0;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%234285F4' d='M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z'/%3E%3Cpath fill='%2334A853' d='M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.32-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z'/%3E%3Cpath fill='%23FBBC05' d='M11.68 28.18A13.8 13.8 0 0 1 10.8 24c0-1.45.25-2.86.68-4.18v-5.7H4.34A23.93 23.93 0 0 0 0 24c0 3.87.93 7.54 2.56 10.79l7.12-5.52z'/%3E%3Cpath fill='%23EA4335' d='M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.34 5.7C13.42 14.62 18.27 10.75 24 10.75z'/%3E%3C/svg%3E") center/contain no-repeat;
-    }
-    .email-form { display: none; margin-top: 4px; }
-    .email-form.visible { display: block; }
-    .email-input {
-      width: 100%; background: #0a0a0a; border: 1px solid #222;
-      border-radius: 12px; padding: 14px 16px; font-size: 16px;
-      color: #fff; outline: none; font-family: inherit; margin-bottom: 10px;
-      transition: border-color 0.2s;
-    }
-    .email-input:focus { border-color: #444; }
-    .email-input::placeholder { color: #333; }
-    .email-row { display: flex; gap: 8px; }
-    .btn-email-action { flex: 1; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: opacity 0.15s; border: none; }
-    .btn-email-signin { background: #fff; color: #000; }
-    .btn-email-signup { background: #111; color: #fff; border: 1px solid #333 !important; }
-    .btn-email-cancel { background: transparent; color: var(--muted2); border: 1px solid #222; border-radius: 12px; padding: 14px 16px; font-size: 15px; cursor: pointer; font-family: inherit; }
-    .auth-error { color: #cc4444; font-size: 13px; text-align: center; margin-top: 10px; min-height: 18px; }
-    .auth-terms { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; line-height: 1.7; }
-    .auth-terms a { color: #666; text-decoration: underline; cursor: pointer; }
-    .app-screen { min-height: 100vh; display: flex; flex-direction: column; max-width: 430px; margin: 0 auto; }
-    .app-header { padding: 60px 24px 16px; display: flex; align-items: center; justify-content: space-between; }
-    .header-left { display: flex; align-items: center; gap: 10px; }
-    .header-logo { font-size: 24px; font-weight: 800; letter-spacing: -1px; color: #fff; }
-    .header-avatar {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: #1a1a1a; border: 1px solid #333;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 700; color: var(--muted2);
-      cursor: pointer; overflow: hidden;
-    }
-    .header-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-    .avatar-dropdown {
-      position: fixed; top: 108px; right: 24px;
-      background: #111; border: 1px solid #222; border-radius: 14px;
-      padding: 6px; z-index: 200; min-width: 180px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
-    }
-    .avatar-dropdown-name { padding: 10px 14px; font-size: 13px; font-weight: 700; color: var(--muted2); border-bottom: 1px solid #1a1a1a; margin-bottom: 4px; }
-    .avatar-dropdown-item { padding: 11px 14px; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; border-radius: 8px; transition: background 0.15s; }
-    .avatar-dropdown-item:hover { background: #1a1a1a; }
-    .avatar-dropdown-item.danger { color: #cc4444; }
-    .progress-bar { display: flex; gap: 4px; padding: 0 24px 24px; }
-    .progress-seg { flex: 1; height: 2px; background: #1a1a1a; border-radius: 1px; transition: background 0.4s; }
-    .progress-seg.active { background: #fff; }
-    .progress-seg.done { background: #333; }
-    .app-body { flex: 1; padding: 0 24px 120px; }
-    .step-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-    .step-title { font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; line-height: 1.15; }
-    .step-sub { font-size: 14px; color: var(--muted2); margin-bottom: 32px; line-height: 1.6; }
-    .back-btn { display: flex; align-items: center; gap: 6px; background: none; border: none; color: var(--muted2); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; padding: 0; margin-bottom: 20px; transition: color 0.15s; }
-    .back-btn:hover { color: #fff; }
-    .home-greeting { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
-    .home-sub { font-size: 14px; color: var(--muted2); margin-bottom: 16px; }
-    .home-card { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 18px; padding: 20px; margin-bottom: 12px; cursor: pointer; transition: border-color 0.2s; display: flex; align-items: center; gap: 16px; }
-    .home-card:hover { border-color: #333; }
-    .home-card-icon { width: 48px; height: 48px; border-radius: 14px; background: #111; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-    .home-card-title { font-size: 16px; font-weight: 700; margin-bottom: 3px; }
-    .home-card-sub { font-size: 13px; color: var(--muted2); }
-    .home-card-arrow { color: var(--muted); font-size: 20px; margin-left: auto; }
-    .camera-zone { width: 100%; aspect-ratio: 3/2; background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; overflow: hidden; position: relative; transition: border-color 0.2s; }
-    .camera-zone:hover { border-color: #333; }
-    .camera-zone img { width: 100%; height: 100%; object-fit: cover; }
-    .camera-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-    .cam-icon-wrap { width: 52px; height: 52px; background: rgba(255,255,255,0.08); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-    .cam-label { font-size: 14px; font-weight: 600; color: #fff; }
-    .cam-sub { font-size: 12px; color: rgba(255,255,255,0.4); }
-    .cam-btns { display: flex; gap: 8px; margin-top: 12px; }
-    .cam-btn { flex: 1; padding: 13px; background: #111; border: 1px solid #222; border-radius: 12px; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: border-color 0.15s; }
-    .cam-btn:hover { border-color: #444; }
-    .cam-btn-white { background: #fff !important; color: #000 !important; border-color: #fff !important; }
-    .field-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
-    .field-group { margin-bottom: 24px; }
-    .text-input { width: 100%; background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 12px; padding: 14px 16px; font-size: 16px; color: #fff; outline: none; font-family: inherit; transition: border-color 0.2s; }
-    .text-input:focus { border-color: #444; }
-    .text-input::placeholder { color: #333; }
-    .hunger-big { font-size: 64px; font-weight: 900; letter-spacing: -4px; color: #fff; line-height: 1; margin-bottom: 4px; }
-    .hunger-label-text { font-size: 16px; font-weight: 600; color: var(--muted2); margin-bottom: 20px; }
-    input[type=range] { -webkit-appearance: none; width: 100%; height: 2px; background: #1e1e1e; border-radius: 1px; cursor: pointer; margin-bottom: 8px; }
-    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 0 0 4px rgba(255,255,255,0.1); }
-    .hunger-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
-    .chip-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .chip { padding: 10px 18px; background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 100px; font-size: 14px; font-weight: 600; color: var(--muted2); cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .chip.active { background: #fff; color: #000; border-color: #fff; }
-    .chip:hover:not(.active):not(.allergy-active) { border-color: #333; color: #fff; }
-    .chip.allergy-active { background: #cc4444; color: #fff; border-color: #cc4444; }
-    .custom-budget { display: flex; align-items: center; background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 12px; padding: 14px 16px; gap: 6px; }
-    .custom-budget:focus-within { border-color: #444; }
-    .dollar { font-size: 18px; font-weight: 700; color: var(--muted); }
-    .custom-budget input { background: transparent; border: none; outline: none; font-size: 18px; font-weight: 700; color: #fff; width: 100%; font-family: inherit; }
-    .group-status { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
-    .group-status-title { font-size: 13px; font-weight: 700; color: var(--muted2); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
-    .group-person { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #111; }
-    .group-person:last-child { border-bottom: none; }
-    .group-person-avatar { width: 32px; height: 32px; border-radius: 50%; background: #1a1a1a; border: 1px solid #222; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--muted2); flex-shrink: 0; }
-    .group-person-name { font-size: 14px; font-weight: 600; flex: 1; }
-    .group-person-status { font-size: 12px; font-weight: 600; }
-    .status-waiting { color: var(--muted); }
-    .status-ready { color: #22c55e; }
-    .share-box { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
-    .share-url { font-size: 13px; color: var(--muted2); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .share-copy-btn { background: #fff; color: #000; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; flex-shrink: 0; }
-    .host-banner { background: #0f1a0f; border: 1px solid #1a3a1a; border-radius: 14px; padding: 16px; margin-bottom: 16px; text-align: center; }
-    .host-banner-title { font-size: 16px; font-weight: 800; color: #22c55e; margin-bottom: 6px; }
-    .host-banner-sub { font-size: 13px; color: var(--muted2); }
-    .cta-wrap { position: fixed; bottom: 0; left: 0; right: 0; padding: 16px 24px 40px; background: linear-gradient(transparent, #000 40%); z-index: 50; }
-    .cta-inner { max-width: 382px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-    .btn-cta { width: 100%; background: #fff; color: #000; border: none; border-radius: 14px; padding: 17px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; transition: opacity 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .btn-cta:hover { opacity: 0.88; }
-    .btn-cta:disabled { opacity: 0.25; cursor: not-allowed; }
-    .btn-cta-outline { width: 100%; background: transparent; color: #fff; border: 1px solid #222; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; transition: border-color 0.15s; }
-    .btn-cta-outline:hover { border-color: #444; }
-    .loading-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 40px; background: #000; }
-    .loading-logo { font-size: 32px; font-weight: 800; letter-spacing: -1px; color: #fff; }
-    .loading-ring { width: 44px; height: 44px; border: 1.5px solid #1e1e1e; border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .loading-msg { color: var(--muted2); font-size: 15px; text-align: center; line-height: 1.7; }
-    .loading-msg strong { color: #fff; }
-    .top-pick { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 20px; padding: 20px; margin-bottom: 16px; }
-    .top-pick.clickable { cursor: pointer; transition: border-color 0.2s; }
-    .top-pick.clickable:hover { border-color: #444; }
-    .pick-eyebrow { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 10px; }
-    .pick-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
-    .pick-desc { font-size: 14px; color: var(--muted2); line-height: 1.65; }
-    .pick-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
-    .pick-tag { padding: 5px 10px; background: #161616; border: 1px solid #222; border-radius: 100px; font-size: 12px; font-weight: 600; color: var(--muted2); }
-    .section-head { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin: 28px 0 14px; }
-    .dish-card { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 16px; padding: 16px; margin-bottom: 8px; display: flex; gap: 14px; transition: border-color 0.2s; text-decoration: none; color: var(--text); }
-    .dish-card:hover { border-color: #333; }
-    .dish-emoji { font-size: 28px; line-height: 1; flex-shrink: 0; padding-top: 2px; }
-    .dish-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-    .dish-reason { font-size: 13px; color: var(--muted2); line-height: 1.5; }
-    .dish-pills { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-    .dpill { padding: 4px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; background: #141414; border: 1px solid #222; color: var(--muted2); }
-    .recipe-pill { background: #0a1a0a; border-color: #1a3a1a; color: #22c55e; }
-    .error-box { background: #0f0a0a; border: 1px solid #2a1a1a; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #cc4444; line-height: 1.6; margin-bottom: 16px; }
-    .legal-screen { min-height: 100vh; background: #000; padding: 60px 24px 80px; max-width: 430px; margin: 0 auto; }
-    .legal-back { display: flex; align-items: center; gap: 8px; color: var(--muted2); font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 32px; background: none; border: none; font-family: inherit; }
-    .legal-back:hover { color: #fff; }
-    .legal-title { font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; }
-    .legal-date { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
-    .legal-section { margin-bottom: 28px; }
-    .legal-section h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #fff; }
-    .legal-section p { font-size: 14px; color: var(--muted2); line-height: 1.7; }
-    .toast { position: fixed; top: 56px; left: 50%; transform: translateX(-50%) translateY(-60px); background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 10px 18px; font-size: 13px; font-weight: 600; color: #fff; z-index: 999; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); white-space: nowrap; }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-    .fade-in { animation: fadeUp 0.35s ease; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .hidden { display: none !important; }
-
-    .btn-maps { display: block; text-align: center; text-decoration: none; overflow-wrap: anywhere; background: #fff; color: #000; border-radius: 14px; padding: 16px; font-size: 16px; font-weight: 700; margin: 16px 0; }
-
-    .pick-share, #pickStory button, #pickStory a {
-      width: 100%; padding: 14px; border-radius: 14px; border: 1px solid #393939;
-      background: #141414; color: white; text-align: center; text-decoration: none;
-      line-height: 1.2; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
-    }
-    .pick-share { margin-bottom: 14px; }
-    .pick-share:hover, #pickStory a:hover { background: #222; }
-    .pick-note { font-size: 12px; line-height: 1.5; color: #aaa; margin-bottom: 16px; }
-    #pickStory { color: white; background: #101010; border: 1px solid #333; border-radius: 22px;
-      width: min(400px, 94vw); max-height: 95vh; margin: auto; padding: 18px; text-align: center; }
-    #pickStory::backdrop { background: rgb(0 0 0 / 85%); }
-    #pickStory h2 { font-size: 18px; margin: 4px 0 16px; }
-    #pickStory canvas { width: min(100%, 30vh); height: auto; border-radius: 12px; border: 1px solid #34241e; }
-    #pickStory p { font-size: 13px; color: #bbb; margin: 12px 0; }
-    #pickStory a:not([hidden]) { display: block; }
-    #pickStory button[data-share] { background: white; color: black; margin-bottom: 8px; }
-    #pickStory form button { border: 0; background: transparent; color: #ccc; padding-bottom: 4px; }
-  </style>
   <link rel="stylesheet" href="/ui/app.css">
 </head>
 <body>
@@ -249,22 +33,15 @@
 <!-- AUTH -->
 <div id="authScreen" class="auth-screen">
   <div class="auth-content fade-in">
-    <div class="auth-logo">
-      <div class="auth-logo-icon">
-        <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
-          <path d="M32 6C24 6 18 11 18 17.5c0 3 1.2 5.8 3.2 7.8C19.5 26.8 19 28.4 19 30v2h26v-2c0-1.6-.5-3.2-2.2-4.7 2-2 3.2-4.8 3.2-7.8C46 11 40 6 32 6z" fill="white"/>
-          <rect x="19" y="34" width="26" height="3" rx="1.5" fill="white"/>
-          <rect x="19" y="39" width="26" height="8" rx="2" fill="white"/>
-        </svg>
-      </div>
-      <div class="auth-title">Crave</div>
-      <div class="auth-sub">Snap a menu. Tell us what you want.<br>We find exactly what to order.</div>
-    </div>
+    <div class="brand"><img src="/icons/bowl.svg" width="40" height="40" alt="">crave</div>
+    <div class="stickers" aria-hidden="true"><b>spicy</b><b>cheesy</b><b>under $20</b><b>no nuts</b></div>
+    <h1>Snap the menu.<br>We pick the dish.</h1>
+    <p class="auth-sub">Tell Crave what you're in the mood for. Get one perfect order in seconds, and it learns what you love.</p>
     <button class="btn-primary" onclick="signInGoogle()">
       <span class="google-icon"></span>
       Continue with Google
     </button>
-    <button class="btn-secondary" onclick="toggleEmailForm()">Continue with Email</button>
+    <button class="btn-secondary" onclick="toggleEmailForm()">Continue with email</button>
     <div class="email-form" id="emailForm">
       <input type="email" class="email-input" id="emailInput" placeholder="Email address" />
       <input type="password" class="email-input" id="passwordInput" placeholder="Password (min 6 chars)" />
@@ -275,10 +52,10 @@
       </div>
     </div>
     <div class="auth-error" id="authError"></div>
-    <button id="guestBtn" disabled class="btn-guest" onclick="continueAsGuest()">Continue as Guest</button>
+    <button id="guestBtn" disabled class="btn-guest" onclick="continueAsGuest()">Just looking? Try it as a guest</button>
     <div class="auth-terms">
       By continuing you agree to our
-      <a onclick="showLegal('tos')">Terms of Service</a> and
+      <a onclick="showLegal('tos')">Terms</a> and
       <a onclick="showLegal('privacy')">Privacy Policy</a>
     </div>
   </div>
@@ -286,7 +63,7 @@
 
 <!-- LOADING -->
 <div id="loadingScreen" class="loading-screen hidden">
-  <div class="loading-logo">Crave</div>
+  <div class="loading-logo brand"><img src="/icons/bowl.svg" width="40" height="40" alt="">crave</div>
   <div class="loading-ring"></div>
   <div class="loading-msg" id="loadingMsg"><strong>Analyzing your menu...</strong><br>Finding the perfect match</div>
 </div>
@@ -294,14 +71,7 @@
 <!-- APP -->
 <div id="appScreen" class="app-screen hidden">
   <div class="app-header">
-    <div class="header-left">
-      <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
-        <path d="M32 6C24 6 18 11 18 17.5c0 3 1.2 5.8 3.2 7.8C19.5 26.8 19 28.4 19 30v2h26v-2c0-1.6-.5-3.2-2.2-4.7 2-2 3.2-4.8 3.2-7.8C46 11 40 6 32 6z" fill="white"/>
-        <rect x="19" y="34" width="26" height="3" rx="1.5" fill="white"/>
-        <rect x="19" y="39" width="26" height="8" rx="2" fill="white"/>
-      </svg>
-      <div class="header-logo">Crave</div>
-    </div>
+    <div class="brand"><img src="/icons/bowl.svg" width="40" height="40" alt="">crave</div>
     <div class="header-avatar" id="avatarEl" onclick="toggleAvatarMenu()"></div>
   </div>
 
@@ -323,26 +93,22 @@
 
     <!-- HOME -->
     <div id="stepHome" class="fade-in hidden">
-      <div class="home-greeting" id="homeGreeting">What are you eating?</div>
-      <div class="home-sub" id="homeSub">Choose how you want to order</div>
+      <div class="home-greeting" id="homeGreeting">Hey there</div>
+      <div class="home-sub" id="homeSub">What are you craving?</div>
 
       <div id="due"></div>
-      <div class="home-card" onclick="startSolo()">
-        <div class="home-card-icon">🍽</div>
-        <div>
-          <div class="home-card-title">Order for Myself</div>
-          <div class="home-card-sub">Snap a menu and get your perfect dish</div>
-        </div>
-        <div class="home-card-arrow">›</div>
-      </div>
-      <div class="home-card" id="groupCard" onclick="startGroup()">
-        <div class="home-card-icon">👥</div>
-        <div>
-          <div class="home-card-title">Where should we eat?</div>
-          <div class="home-card-sub">One cuisine, a dish for each friend</div>
-        </div>
-        <div class="home-card-arrow">›</div>
-      </div>
+      <button class="scan" onclick="startSolo()"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v12H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></span><span><strong>Snap the menu</strong>Photo or upload. Takes 2 seconds.</span></button>
+      <div id="quickCraving"></div>
+      <div class="metrics"><div id="quickHunger"></div><div id="quickBudget"></div></div>
+      <button class="diet" onclick="Journal.profile()" id="dietEdit" disabled><span>Diet &amp; allergies<strong id="dietSummary">Set your preferences</strong></span><u>Edit</u></button>
+      <button class="btn-cta find" onclick="quickPick()">Find my dish</button>
+      <nav class="tabs" aria-label="Crave">
+        <button onclick="document.getElementById('cravingInput').focus()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0 M9 4v4m6-4v4"/></svg>Pick</button>
+        <button id="groupCard" onclick="startGroup()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0M19 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0M2 19a6 6 0 0 1 12 0M14 13q7 0 8 6"/></svg>Group</button>
+        <button id="wrappedTab" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>Wrapped</button>
+        <button onclick="document.getElementById('myTools').focus()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 0 1 16 0"/></svg>Me</button>
+      </nav>
+      <h2 tabindex="-1" id="myTools">My Crave</h2>
       <div id="tools"></div>
     </div>
 
@@ -373,14 +139,14 @@
       <div class="step-title">What are you feeling?</div>
       <div class="step-sub">Tell us your craving, hunger level, and any allergies</div><p class="hint" id="savedDiet"></p>
       <div class="field-group">
-        <label class="field-label">I am craving</label>
-        <input type="text" class="text-input" id="cravingInput" placeholder="e.g. something spicy, pasta, a big burger..." />
+        <label class="field-label" for="cravingInput">I want something…</label>
+        <input type="text" class="text-input" id="cravingInput" oninput="syncSuggestions()" placeholder="cheesy, not too heavy" /><div id="suggestions"></div>
       </div>
       <div class="field-group">
-        <label class="field-label">Hunger level</label>
+        <label class="field-label">Hunger</label>
         <div class="hunger-big" id="hungerNum">5</div>
         <div class="hunger-label-text" id="hungerLabelText">Moderately hungry</div>
-        <input type="range" min="1" max="10" value="5" oninput="updateHunger(this.value)" />
+        <input type="range" min="1" max="10" value="5" aria-label="Hunger" oninput="updateHunger(this.value)" />
         <div class="hunger-scale"><span>Not hungry</span><span>Starving</span></div>
       </div>
       <div class="field-group">
@@ -413,7 +179,7 @@
         </div>
         <div class="custom-budget">
           <span class="dollar">$</span>
-          <input type="number" id="budgetInput" placeholder="Custom" value="20" min="1" />
+          <input type="number" aria-label="Budget in dollars" id="budgetInput" oninput="syncBudget()" placeholder="Custom" value="20" min="1" /><input aria-label="Budget slider" id="budgetSlider" type="range" min="1" max="50" value="20" oninput="setQuickBudget(this.value)">
         </div>
       </div>
     </div>
@@ -431,12 +197,12 @@
     <!-- GROUP SETUP -->
     <div id="stepGroup" class="fade-in hidden">
       <button class="back-btn" onclick="goHome()">← Back</button>
-      <div class="step-label">Where should we eat?</div>
-      <div class="step-title">Invite your group</div>
+      <div class="step-label">Group dinner</div>
+      <div class="step-title">Where should we eat?</div>
       <div class="step-sub">Anyone with this link can join for 48 hours, until the host confirms. No sign-up needed.</div>
       <div class="share-box">
         <div class="share-url" id="shareUrl">Generating link...</div>
-        <button class="share-copy-btn" onclick="copyShareLink()">Copy</button>
+        <button class="share-copy-btn" onclick="copyShareLink()">Copy link</button>
       </div>
       <div class="group-status">
         <div class="group-status-title">Waiting for everyone</div>
@@ -458,7 +224,7 @@
         <input maxlength="300" type="text" class="text-input" id="groupCravingInput" placeholder="e.g. something spicy, pasta, sushi..." />
       </div>
       <div class="field-group">
-        <label class="field-label">Hunger level</label>
+        <label class="field-label">Hunger</label>
         <div class="hunger-big" id="groupHungerNum">5</div>
         <div class="hunger-label-text" id="groupHungerLabelText">Moderately hungry</div>
         <input type="range" min="1" max="10" value="5" oninput="updateGroupHunger(this.value)" />
@@ -506,7 +272,7 @@
     <!-- GROUP RESULTS -->
     <div id="stepGroupResults" class="fade-in hidden">
       <div class="step-label">Group Result</div>
-      <div class="step-title">Best match for everyone</div>
+      <div class="step-title">Where should we eat?</div>
       <div class="step-sub">Based on all your cravings combined</div>
       <div id="groupResults"></div>
     </div>
@@ -900,10 +666,14 @@
     el.replaceChildren();
     if(data.conflict) addText(el,"top-pick","No shared match found. estimates only — confirm with staff / talk to your doctor.");
     else {
-      addText(el,"pick-title",data.type);
-      appendPickActions(el,data.type,true);
+      const hero=addText(el,"group-hero");
+      addText(hero,"pick-eyebrow","Crave’s pick for everyone");
+      addText(hero,"pick-title",data.type);
+      appendPickActions(hero,data.type,true);
       for(const dish of data.dishes){
         const card=addText(el,"top-pick");
+        el.insertBefore(card,hero);
+        addText(card,"group-person-avatar",String(dish.person||"Guest").charAt(0).toUpperCase());
         addText(card,"pick-eyebrow",dish.person+(dish.uid===auth.currentUser.uid?" · You":""));
         addText(card,"pick-title",dish.name);
         if(dish.uid===auth.currentUser.uid) Journal.order(card,window._groupSessionId,0,true);
@@ -934,7 +704,7 @@
     document.getElementById("appScreen").classList.remove("hidden");
     var avatar = document.getElementById("avatarEl");
     if (user.isAnonymous) {
-      document.getElementById("avatarEl").textContent = "👤";
+      document.getElementById("avatarEl").textContent = "G";
       document.getElementById("avatarDropdownName").textContent = "Guest";
       document.getElementById("signOutBtn").textContent = "Sign in / Sign up";
     } else if (user.photoURL && user.photoURL.startsWith("https://")) {
@@ -951,8 +721,8 @@
     document.getElementById("groupCard").style.display = "";
 
     var firstName = (user.displayName || "").split(" ")[0] || "there";
-    document.getElementById("homeGreeting").textContent = "Hey " + firstName + ", what are you eating?";
-    document.getElementById("homeSub").textContent = "Choose how you want to order";
+    document.getElementById("homeGreeting").textContent = "Hey " + firstName;
+    document.getElementById("homeSub").textContent = "What are you craving?";
     const invite = new URLSearchParams(location.hash.slice(1)).get("invite");
     goHome();
     if (invite) window.joinSession(invite);
@@ -985,11 +755,11 @@
   if (navigator.userAgent.indexOf('Instagram') > -1) {
   document.addEventListener('DOMContentLoaded', function() {
     var banner = document.createElement('div');
-    banner.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#fff;color:#000;padding:12px 20px;text-align:center;z-index:9999;font-size:14px;font-weight:600;';
+    banner.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#FFC94A;color:#15110E;padding:12px 20px;text-align:center;z-index:9999;font-size:14px;font-weight:600;';
     const link = document.createElement("a");
     link.href = "https://crave4food.com";
     link.textContent = "Tap here to open";
-    link.style.color = "#000";
+    link.style.color = "#15110E";
     banner.append("For the best experience, open in Safari or Chrome. ", link);
     document.body.appendChild(banner);
   });
@@ -1003,10 +773,11 @@
   }
 
   function fillPick(parent, pick, label) {
-    addText(parent, "pick-eyebrow", label);
+    addText(parent, "pick-eyebrow", label + (pick.match ? " · " + pick.match + " match" : ""));
     addText(parent, "pick-title", pick.name);
     addText(parent, "pick-desc", pick.reason);
     const tags = addText(parent, "pick-tags");
+    if(pick.price) addText(tags,"price",pick.price,"strong");
     if (Array.isArray(pick.tags)) pick.tags.forEach(tag => addText(tags, "pick-tag", tag, "span"));
   }
 
@@ -1052,7 +823,52 @@
     }
   }
 
+  // Share the same controls between the compact picker and guided steps.
+  const compactFields = ["cravingInput","hungerNum","budgetInput"].map((id,i)=>{
+    const field=document.getElementById(id).closest(".field-group");
+    const anchor=document.createComment(id);
+    field.before(anchor);
+    return {field,anchor,slot:document.querySelector(["#quickCraving","#quickHunger","#quickBudget"][i])};
+  });
+  const cravingField=document.getElementById("cravingInput");
+  const budgetField=document.getElementById("budgetInput");
+  const budgetRange=document.getElementById("budgetSlider");
+  function syncSuggestions(){
+    const words=cravingField.value.toLowerCase().split(",").map(x=>x.trim());
+    for(const b of document.querySelectorAll("#suggestions button"))
+      b.setAttribute("aria-pressed",words.includes(b.textContent.toLowerCase()));
+  }
+  for(const label of ["Cheesy","Spicy","Light","Comfort","High protein"]){
+    const chip=addText(document.getElementById("suggestions"),"chip",label,"button");
+    chip.onclick=()=>{
+      const parts=cravingField.value.split(",").map(x=>x.trim()).filter(Boolean);
+      const term=label.toLowerCase();
+      cravingField.value=(parts.some(x=>x.toLowerCase()===term)?parts.filter(x=>x.toLowerCase()!==term):parts.concat(term)).join(", ");
+      syncSuggestions();
+    };
+  }
+  function paintRange(input){
+    input.style.setProperty("--progress",100*(input.value-input.min)/(input.max-input.min)+"%");
+  }
+  function syncBudget(){
+    budgetRange.value=budgetField.value||20;
+    paintRange(budgetRange);
+    for(const chip of budgetField.closest(".field-group").querySelectorAll(".chip"))
+      chip.classList.toggle("active",chip.textContent==="Under $"+budgetField.value);
+  }
+  function setQuickBudget(value){
+    budgetField.value=value;
+    syncBudget();
+  }
+  function quickPick(){
+    if(!cravingField.value.trim()){cravingField.focus();showToast("Tell us what you are craving first");return;}
+    startSolo();
+    goTo(3);
+    nextStep();
+  }
   function hideAllSteps() {
+    window.scrollTo(0,0);
+    for(const {field,anchor} of compactFields) anchor.after(field);
     ["stepHome","step1","step2","step3","step4","stepGroup","stepGroupInput",
      "stepGroupWaiting","stepGroupConfirm","stepGroupResults"].forEach(function(id) {
       var el = document.getElementById(id);
@@ -1064,6 +880,7 @@
   }
 
   function goHome() {
+    window.scrollTo(0,0);
     clearTimeout(window.groupExpiry);
     for(const key of ["diner","groupDiet","groupAllergies"])document.getElementById(key).value="";
     if (window._groupSessionId && location.hash.startsWith("#invite="))
@@ -1082,6 +899,11 @@
     window._allergies = [];
     hideAllSteps();
     step = 0;
+    for(const {field,slot} of compactFields) slot.append(field);
+    document.querySelector("#quickHunger input").value=5;
+    updateHunger(5);
+    setQuickBudget(20);
+    syncSuggestions();
     window._hasImage = false;
     window._imageBase64 = "";
     window._hunger = 5;
@@ -1109,6 +931,7 @@
 
   function startSolo() {
     step = 1;
+    window.scrollTo(0,0);
     const saved=Journal.preferences();
     document.getElementById("savedDiet").textContent=[saved.diet,...saved.modes,saved.allergies].filter(Boolean).join(" · ");
     hideAllSteps();
@@ -1204,12 +1027,14 @@
 
   function updateHunger(v) {
     window._hunger = parseInt(v);
+    paintRange(document.querySelector("#hungerNum ~ input"));
     document.getElementById("hungerNum").textContent = v;
     document.getElementById("hungerLabelText").textContent = hungerLabels[window._hunger];
   }
 
   function updateGroupHunger(v) {
     window._groupHunger = parseInt(v);
+    paintRange(document.querySelector("#groupHungerNum ~ input"));
     document.getElementById("groupHungerNum").textContent = v;
     document.getElementById("groupHungerLabelText").textContent = hungerLabels[parseInt(v)];
   }
@@ -1244,7 +1069,7 @@
       text.textContent = "Next";
       startOver.classList.add("hidden");
     } else if (step === 3) {
-      text.textContent = "Find my perfect order";
+      text.textContent = "Find my dish";
       startOver.classList.add("hidden");
     } else if (step === 4) {
       btn.style.display = "none";
@@ -1287,10 +1112,10 @@
   // The exported image receives only the dish name. No menu photo or profile data.
   function drawPickStory(canvas, name, group, headline) {
     const ctx = canvas.getContext("2d");
-    const cream = "#fff7e7", orange = "#ff834d";
+    const cream = "#F6EFE6", orange = "#FF5A36";
     const glow = ctx.createRadialGradient(540, 670, 20, 540, 670, 720);
-    glow.addColorStop(0, "#442117");
-    glow.addColorStop(1, "#0c0b0b");
+    glow.addColorStop(0, "#221B16");
+    glow.addColorStop(1, "#15110E");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, 1080, 1920);
     ctx.textAlign = "center";
@@ -1303,25 +1128,17 @@
     }
     function label(text, y, size, color, weight = 700) {
       ctx.fillStyle = color;
-      ctx.font = weight + " " + size + "px Arial, sans-serif";
+      ctx.font = weight + " " + size + "px Bricolage Grotesque, Inter, sans-serif";
       ctx.fillText(text, 540, y, 890);
     }
-    label("Crave", 293, 80, cream, 900);
-    // A domed serving dish, with a curved highlight and four-point glints.
+    label("crave", 293, 80, cream, 900);
     ctx.save();
-    ctx.translate(540, 721);
-    ctx.rotate(-0.09);
-    ctx.fillStyle = orange;
-    ctx.beginPath();
-    ctx.arc(0, 0, 267, Math.PI, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(0, -298, 38, 0, Math.PI * 2);
-    ctx.fill();
-    stroke("M-312 36 H312", cream, 26);
-    stroke("M-236 83 H236", orange, 18);
-    stroke("M-204 -64 Q-180 -150 -98 -188", cream, 19);
-    stroke("M-62 -203 L-54 -205", cream, 19);
+    ctx.translate(540,610);
+    ctx.scale(7,7);
+    ctx.translate(-50,-50);
+    stroke("M39 24c5 6-5 10 0 16M50 24c5 6-5 10 0 16M61 24c5 6-5 10 0 16",cream,4.5);
+    ctx.fillStyle="#FFC94A";
+    ctx.fill(new Path2D("M21 50H69C63 51 64 57 67 59C59 61 63 73 71 69A29 29 0 0 1 21 50"));
     ctx.restore();
     for (const [x,y,r] of [[210,531,54],[811,422,35],[882,587,61],[282,431,18]]) {
       ctx.save();
@@ -1339,7 +1156,7 @@
       : Array.from(clean);
     let lines;
     for (let size = 124; size >= 56; size -= 4) {
-      ctx.font = "900 " + size + "px Arial, sans-serif";
+      ctx.font = "900 " + size + "px Bricolage Grotesque, Inter, sans-serif";
       lines = [];
       let line = "";
       for (const unit of units) {
@@ -1435,9 +1252,13 @@
     link.href = url.href;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = group ? "Find it near you" : "Find " + name + " near you";
+    link.textContent = "Find it near you";
     container.appendChild(link);
     const button = addText(container, "pick-share", "Share your pick", "button");
+    if(!group){
+      button.setAttribute("aria-label","Share your pick");
+      button.title="Share your pick";
+    }
     button.type = "button";
     button.addEventListener("click", () => previewPick(name, group));
     addText(container, "pick-note", "estimates only — confirm with staff / talk to your doctor.", "p");
@@ -1476,15 +1297,16 @@
           window.open("https://www.google.com/search?q=" + encodeURIComponent(t.name + " recipe ingredients"), "_blank");
         };
       }
-      fillPick(div, t, window._hasImage ? "Top pick" : "Top pick · tap for recipe");
+      fillPick(div, t, window._hasImage ? "Your pick" : "Top pick · tap for recipe");
       el.appendChild(div);
+      Journal.showMemory(el);
       Journal.order(el,data.id,0);
       appendPickActions(el, t.name);
     }
     if (Array.isArray(data.others) && data.others.length > 0) {
       var sh = document.createElement("div");
       sh.className = "section-head";
-      sh.textContent = "Also worth ordering";
+      sh.textContent = "Also great";
       el.appendChild(sh);
       data.others.forEach(function(d,i) {
         if (!d || typeof d.name !== "string") return;
